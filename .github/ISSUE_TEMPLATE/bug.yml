@@ -1,0 +1,23 @@
+name: 使用中遇到问题
+description: 反馈打不开、卡顿或交互异常等问题
+title: "[问题] "
+body:
+  - type: input
+    id: system
+    attributes:
+      label: 使用的系统和版本
+      placeholder: 例如 Windows 11、macOS 15 或 Ubuntu 24.04（X11）
+    validations:
+      required: true
+  - type: input
+    id: prism
+    attributes:
+      label: Prism 的版本和下载包名称
+      placeholder: 例如 1.8.0 · Prism-Windows.zip
+  - type: textarea
+    id: issue
+    attributes:
+      label: 发生了什么？
+      description: 请写下操作步骤、预期和实际结果。这里是公开页面，截图请先遮住个人信息。
+    validations:
+      required: true
