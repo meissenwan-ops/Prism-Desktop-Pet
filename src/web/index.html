@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Prism · 小鲸鱼</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;color:#17284a;--accent:#3854bd}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 16% 88%,#c0f2f6,transparent 57%),radial-gradient(ellipse at 89% 18%,#fee7ef,transparent 54%),#e5ecff;overflow:hidden;user-select:none;-webkit-user-select:none}
+body.native{background:transparent}
+button,input{font:inherit;color:inherit}button{border:none;cursor:pointer;background:#ebefff;border-radius:14px;padding:10px 15px;font-weight:600}button:hover{filter:brightness(.965)}button:focus-visible,input:focus-visible{outline:3px solid #76c5fa}
+[hidden],.native #dock,.native #stars,.native #brand,body:not(.native) .desktop{display:none!important}
+#brand{position:fixed;left:0;top:max(5vh,25px);width:100%;text-align:center;pointer-events:none}
+#brand strong{font-size:clamp(24px,5vw,44px);letter-spacing:.045em}
+#brand p{margin:4px;font-size:14px;color:#536990}
+#setup{position:fixed;inset:0;display:grid;align-items:safe center;justify-items:center;padding:16px;overflow:auto;z-index:6}
+.card{background:#fffffff5;box-shadow:0 16px 56px #29417919;border-radius:28px;width:min(460px,100%);padding:clamp(18px,4vw,28px)}
+.native .card{box-shadow:none;border:1px solid #dae4f8}
+h1{margin:0 0 5px;font-size:25px}p{margin:0 0 14px;color:#546684}small{font-size:13px;color:#536681}label{display:flex;justify-content:space-between;margin:14px 0 5px;font-weight:600}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#choices button{font-size:clamp(12px,3.1vw,14px);padding:0 0 8px;background:#e2f6f7;border:2px solid transparent}#choices button:nth-child(2){background:#e7ebff}#choices button:nth-child(3){background:#fbeef4}
+#choices [aria-pressed="true"]{border-color:var(--accent);color:#1d3788}
+#choices canvas{display:block;width:100%;margin:-5% auto 4%;pointer-events:none}
+input{width:100%;accent-color:var(--accent)}
+input[type=text]{border:1px solid #cad6e8;border-radius:12px;padding:10px 12px;font-size:16px;margin-bottom:8px;background:white}
+#warning{color:#a33650;margin-top:6px}
+#accept{background:var(--accent);color:white;flex:1}
+#buttons{margin-top:16px;display:flex;gap:10px}
+#reset{padding:0 6px;background:transparent;color:var(--accent);font-size:13px}
+#pet{position:fixed;cursor:grab;touch-action:none;-webkit-touch-callout:none;z-index:2}
+#pet:active{cursor:grabbing}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#dock{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));padding:6px;border-radius:22px;background:#ffffffbd;box-shadow:0 10px 35px #345f9b19;left:50%;transform:translateX(-50%);display:flex;gap:3px;white-space:nowrap;z-index:4}
+#dock button{background:transparent;padding:9px 14px}#dock button:hover,#dock [aria-pressed=true]{background:#dbe9ff}
+#menu{position:fixed;z-index:5;background:#fffffff9;box-shadow:0 5px 18px #182c5620;padding:7px;border-radius:16px;min-width:130px}
+#menu button{display:block;margin:1px;width:100%;padding:6px 12px;background:transparent;font-size:14px}
+#menu button:hover{background:#e9effc}
+#bubble{position:fixed;z-index:3;background:#fffffff7;border:1px solid #d7e4ff;box-shadow:0 6px 16px #324f8222;border-radius:22px 22px 22px 6px;font-size:14px;max-width:min(290px,94vw);padding:10px 14px;text-align:center;transition:opacity .45s}
+#hint{position:fixed;top:67%;left:50%;transform:translateX(-50%);color:#506887;width:92%;text-align:center;font-size:13px;pointer-events:none}
+.native #hint{display:none}
+@media(max-height:480px){#hint,#brand p{display:none}#brand{top:8px}#dock{bottom:5px}}
+#languageSetup{float:right;color:var(--accent);font-size:12px;padding:6px 10px;margin-left:5px}
+#menu{max-height:calc(100vh - 8px);overflow:auto}
+#menu button{padding-block:5px}
+html[lang="en"] #choices button{font-size:clamp(11px,3.15vw,14px)}
+html[lang="en"] #dock button{padding-inline:10px}
+html[lang="en"] #hint{max-width:410px}
+@media(max-width:380px){.card{padding:15px}h1{font-size:20px}#setup{padding:10px}#buttons button{font-size:13px;padding:9px 10px}#languageSetup{font-size:11px}#choices{gap:4px}#dock button{font-size:14px}}
+.native .card{padding:20px 23px}
+</style>
+</head>
+<body>
+<div id="setup"><section class="card">
+<button id="languageSetup" type="button">English</button><h1>领养一只小鲸鱼</h1>
+<p>先选一件外衣，以后三种颜色都能换。</p>
+<div id="choices">
+<button aria-pressed="false"><canvas width="192" height="208"></canvas>春水流光</button>
+<button aria-pressed="true"><canvas width="192" height="208"></canvas>深蓝毛绒</button>
+<button aria-pressed="false"><canvas width="192" height="208"></canvas>浅樱粉</button>
+</div>
+<label for="hue">微调色相<span><output id="value">0°</output> · <button id="reset">重置</button></span></label>
+<input type="range" id="hue" min="-180" max="180" value="0">
+<label for="name">它叫什么名字？<small>1 至 12 个字符</small></label>
+<input type="text" id="name" placeholder="给小鲸鱼起个名字" autocomplete="off" maxlength="96">
+<small id="notice">确认后，名字与色相会保存在这台设备上，不能再修改。</small>
+<div id="warning" role="alert" hidden></div>
+<div id="buttons"><button id="back" hidden>返回</button><button id="accept" disabled>正在准备小鲸鱼…</button><button id="cancel" class="desktop">退出</button></div>
+</section></div>
+<main id="stage" hidden>
+<header id="brand"><strong id="title"></strong><p id="subtitle"></p></header>
+<canvas id="stars"></canvas>
+<canvas id="pet" width="384" height="416" aria-label="Prism 桌宠" tabindex="0"></canvas>
+<button id="bubble" hidden></button>
+<div id="hint"></div>
+<nav id="dock"><button id="dye">换色</button><button id="morph">变身</button><button id="spin" hidden aria-pressed="false">转一圈</button><button id="more" aria-label="大小和帮助">•••</button></nav>
+<div id="menu" hidden><button data-size="120">小号</button><button data-size="172">中号</button><button data-size="232">大号</button><button class="desktop" id="top">切换置顶</button><button id="languageMenu">English</button><button id="help">怎么玩</button><button class="desktop" id="quit">退出 Prism</button><button id="done">收起</button></div>
+</main>
+<script>
+const textures=['data:image/webp;base64,__SPRITES__','data:image/webp;base64,__TURN__'];
+/*GAME*/
+</script>
+</body></html>
