@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e25">
+<title>Prism 小鲸鱼 · 桌宠下载与在线体验</title>
+<meta name="description" content="会追着光标看、会变身、会在下班前给你打气的毛绒小鲸鱼。下载 Windows 版、macOS 和 Linux 预览版，或在手机里直接玩。">
+<meta property="og:title" content="Prism 小鲸鱼 · 领养一只会变身的桌宠">
+<meta property="og:description" content="滚轮换色，三击变身。手机也能直接玩。">
+<meta property="og:image" content="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/share.png">
+<meta property="og:url" content="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="blue.png">
+<link rel="stylesheet" href="prism.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><canvas id="sky"></canvas></div>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="tail" viewBox="0 0 40 40"><path fill="currentColor" d="M20 19C17.3 10 10.8 7.3 2.2 8.6 2.5 16.6 7.4 23 15 23.5c2.4.2 3.1 3.9 3.1 7.9h3.8c0-4 .7-7.7 3.1-7.9C32.6 23 37.5 16.6 37.8 8.6 29.2 7.3 22.7 10 20 19Z"/><path d="M20 1.7c.5 3.9 1.9 5.2 5.4 5.6-3.5.6-4.7 1.8-5.4 5.4-.8-3.6-2-4.8-5.4-5.4 3.6-.4 4.9-1.7 5.4-5.6Z" fill="#7cedff"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M20.5 11.3c0 4.8-3.9 8.3-8.9 8.3-1.7 0-3.3-.4-4.3-.9l-4.5 1.7L4 16.1a8.1 8.1 0 0 1-1.4-4.8C2.6 6.7 6.5 3 11.6 3s8.9 3.7 8.9 8.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8" cy="11.5" r="1"/><circle cx="12" cy="11.5" r="1"/><circle cx="16" cy="11.5" r="1"/></symbol>
+<symbol id="windows" viewBox="0 0 24 24"><path d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></symbol>
+<symbol id="mac" viewBox="0 0 24 24"><path d="M17.5.8a5.9 5.9 0 0 1-1.4 4.1c-.9 1.1-2.3 1.9-3.9 1.8a5.6 5.6 0 0 1 1.4-4C14.6 1.6 16 .9 17.5.8ZM20.9 17.5a14 14 0 0 1-2.2 4c-1 1.2-2 1.7-3.5 1.2-2.5-1-3.2-1-5.5 0-1.5.6-2.7 0-3.9-1.5C2.2 16.9 1.3 10.7 5.2 8a5.5 5.5 0 0 1 5.1-.7c.9.4 1.5.7 2.3.7.9 0 2.2-1.1 4.1-1.1 1.8-.1 3.3.7 4.3 2-3.6 2-3.6 6.6-.1 8.6Z"/></symbol>
+<symbol id="linux" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1C7 1 7.2 6.7 7 8.4c-.2 1.5-3 4.6-3.1 8.2L1.7 20l4.1 2.8 2.9-1.5c2 .6 4.6.6 6.6 0l2.9 1.5 4.1-2.8-2.2-3.4c-.1-3.6-2.9-6.7-3.1-8.2C16.8 6.7 17 1 12 1Zm-1.8 9.8L12 12l1.8-1.2c1.7 1.6 2.9 4.9 2.5 6.9-.7 2.9-7.9 2.9-8.6 0-.4-2 1.1-5.5 2.5-6.9ZM9.7 5c-1.3.1-1.3 3 0 3s1.3-3 0-3Zm4.6 0C13 5 13 8 14.3 8s1.3-3 0-3ZM12 7.5l-2.4 1.6 2.4 1.6 2.4-1.6Z"/></symbol>
+<symbol id="web" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M2.5 12h19"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M5 5.5h13.5V19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12M6.8 10.2 12 15.5l5.2-5.3M4 16.3v3.2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3.2" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8q0-2 1.9-1L20 11q1.7 1 0 2L7.9 20.2q-1.9 1-1.9-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="rail">
+<a class="logo" href="./"><svg><use href="#tail"/></svg>Prism</a>
+<nav><a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1"><svg><use href="#chat"/></svg>留言板</a><a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet">GitHub <svg class="arrow"><use href="#arrow"/></svg></a></nav>
+</header>
+<main class="rail">
+<div class="intro">
+<a class="version" href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.8.0"><b></b> v1.8.0 <span>·</span> 版本说明 <svg class="arrow"><use href="#arrow"/></svg></a>
+<h1>领养一只<br><em>会变身</em>的小鲸鱼</h1>
+<p>叫它 Prism，或者给它起个新名字。<br>轻点挥鳍，三击变身，快下班时还会为你打气。</p>
+</div>
+<section class="hero" aria-label="形态预览">
+<div class="stage">
+<svg class="orbit" viewBox="0 0 500 400" aria-hidden="true">
+<ellipse cx="250" cy="245" rx="226" ry="65" transform="rotate(-19 250 245)" fill="none" stroke="#a2eaff" stroke-opacity=".3" stroke-width="1" stroke-dasharray="1 6" stroke-linecap="round"/>
+<path d="M47 325q10 3 26 3M439 164q9 2 16 6" stroke="#98e4ff" fill="none" opacity=".7"/>
+</svg>
+<div class="halo"></div>
+<button type="button" class="mascot" aria-label="预览下一个形态"><img id="friend" width="360" height="390" src="blue.png" alt="深蓝毛绒小鲸鱼"></button>
+<div class="rings"></div>
+<i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i><i class="bubble b4"></i>
+</div>
+<div class="forms" aria-label="选择预览形态">
+<button aria-pressed="true" data-name="深蓝毛绒" aria-label="深蓝毛绒"><img src="blue.png" alt=""></button>
+<button aria-pressed="false" data-name="春水流光" aria-label="春水流光"><img src="spring.png" alt=""></button>
+<button aria-pressed="false" data-name="浅樱粉" aria-label="浅樱粉"><img src="pink.png" alt=""></button>
+<button aria-pressed="false" data-name="小龙男" aria-label="小龙男"><img src="frost.png" alt=""></button>
+<button aria-pressed="false" data-name="小龙女" aria-label="小龙女"><img src="snow.png" alt=""></button>
+<button aria-pressed="false" data-name="蓝帽毛球" aria-label="蓝帽毛球"><img src="pom.png" alt=""></button>
+</div>
+<div class="caption"><span id="pose" aria-live="polite">深蓝毛绒</span> <span>·</span> 点一下，换个模样</div>
+</section>
+<section class="controls" aria-label="下载">
+<div id="systems" aria-label="选择系统">
+<button aria-pressed="true" data-os="windows"><svg><use href="#windows"/></svg>Windows</button>
+<button aria-pressed="false" data-os="mac"><svg><use href="#mac"/></svg>macOS</button>
+<button aria-pressed="false" data-os="linux"><svg><use href="#linux"/></svg>Linux</button>
+<button aria-pressed="false" data-os="web"><svg><use href="#web"/></svg>网页</button>
+</div>
+<div class="actions">
+<a class="primary" href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/download/v1.8.0/Prism-Windows.zip"><svg><use href="#down"/></svg><span>下载 Windows 版</span></a>
+<a class="secondary" href="../"><svg><use href="#play"/></svg><span>在线试玩</span></a>
+</div>
+<div class="guide" aria-live="polite">
+<p id="info">Windows 10 / 11　·　13.6 MB　·　解压后双击 Prism.exe</p>
+<details><summary>安装与兼容说明</summary><p id="help">需 .NET Framework 4.8。领养记录保存在当前 Windows 账户，名字和色相确认后固定，滚轮可切换三套外衣。</p></details>
+</div>
+<noscript><a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest">查看其他系统的下载包</a></noscript>
+</section>
+</main>
+<footer class="rail"><span>Made by <a href="https://github.com/meissenwan-ops">Meissen</a></span><a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1">想让它学会什么？去留言 <svg class="arrow"><use href="#arrow"/></svg></a></footer>
+<script src="prism.js"></script>
+</body></html>
