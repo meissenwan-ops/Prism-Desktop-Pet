@@ -1,6 +1,31 @@
+const prismLanguage=(()=>{
+  const key='prism.language.1',param=new URLSearchParams(location.search).get('lang');
+  function saved(){try{return localStorage.getItem(key)}catch{return null}}
+  const supported=s=>s==='en'||s==='zh';
+  const boot=supported(param)?param:saved();
+  let current=supported(boot)?boot:/^zh(?:-|$)/i.test(navigator.language)?'zh':'en';
+  function apply(){
+    document.documentElement.lang=current==='zh'?'zh-CN':'en';
+    if(supported(param)||saved()||manual)try{localStorage.setItem(key,current)}catch{}
+  }
+  let manual=false;
+  apply();
+  return {
+    get value(){return current},
+    get en(){return current==='en'},
+    switch(){
+      current=current==='en'?'zh':'en';manual=true;apply();
+      if(location.protocol.startsWith('http'))try{
+        const u=new URL(location.href);u.searchParams.set('lang',current);
+        history.replaceState(null,'',u)
+      }catch{}
+    }
+  };
+})();
+
 const $=s=>document.querySelector(s);
 const buttons=[...document.querySelectorAll('#systems button')];
-const download='https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/download/v1.8.0/Prism-';
+const download='https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/download/v1.9.0/Prism-';
 const systems={
  windows:['Windows 版','Windows.zip','Windows 10 / 11　·　13.6 MB　·　解压后双击 Prism.exe','需要 .NET Framework 4.8。名字和色相确认后固定，滚轮可切换三种配色。'],
  mac:['Mac 预览版','macOS-Universal.zip','macOS 12+　·　Intel 和 Apple 芯片　·　3.3 MB','解压后打开 Prism.app。Mac 版未经 Apple 开发者签名和公证，可能被系统拦截。你也可以直接在线试玩。'],
@@ -12,16 +37,63 @@ function setLink(s,href,icon,label){
  a.querySelector('use').setAttribute('href','#'+icon);
  a.querySelector('span').textContent=label;
 }
+const englishSystems={
+ windows:['Get for Windows','Windows.zip','Windows 10 / 11  ·  13.6 MB  ·  Unzip and open Prism.exe','Requires .NET Framework 4.8. Choose a name and hue once, then scroll over the whale to switch between its three colors.'],
+ mac:['Mac preview','macOS-Universal.zip','macOS 12+  ·  Intel and Apple silicon  ·  3.3 MB','Unzip and open Prism.app. This preview has no Apple Developer ID signature or notarization. If macOS blocks it, try the web version.'],
+ linux:['Linux preview','Linux.tar.gz','Linux  ·  2.3 MB  ·  X11 or XWayland recommended','Extract the archive and run ./Prism from the Prism folder. Requires Python 3, PyGObject, GTK 3 and WebKitGTK 4.1. Some desktops restrict window movement and pinning.'],
+ web:['Play now','Web.zip','Phone, tablet or desktop  ·  2.2 MB offline','For offline play, unzip and open Prism.html in a browser. Your pet’s details live in the current browser. The web version stays on this page and has no scheduled messages.']
+};
+const enText={
+ '留言板':'Feedback','版本说明':'Release notes','网页':'Web','点一下，换个模样':'Tap to change form',
+ '想让它学会什么？去留言':'Suggest a feature','深蓝毛绒':'Deep Blue','春水流光':'Spring Tide','浅樱粉':'Blossom Pink',
+ '小龙男':'White dragon · boy','小龙女':'White dragon · girl','蓝帽毛球':'Blue Pom',
+ '选择系统':'Choose a platform','选择预览形态':'Choose a look','形态预览':'Preview Prism','预览下一个形态':'Show the next look','下载':'Download'
+};
+const ui=[];
+for(const selector of ['nav a:first-of-type','.version','.caption','[data-os=web]','footer>a']){
+ const el=$(selector);
+ for(const text of el.childNodes){
+  if(text.nodeType!==3||!enText[text.nodeValue.trim()])continue;
+  const zh=text.nodeValue;
+  ui.push(en=>text.nodeValue=en?enText[zh.trim()]:zh)
+ }
+}
+for(const el of document.querySelectorAll('[aria-label]')){
+ const zh=el.getAttribute('aria-label');
+ if(enText[zh])ui.push(en=>el.setAttribute('aria-label',en?enText[zh]:zh))
+}
+for(const sel of ['.intro h1','.intro p']){
+ const el=$(sel),zh=el.innerHTML;
+ const en=sel.endsWith('h1')?'Meet your<br><em>desktop whale</em>':'Call it Prism or give it a name of your own.<br>Tap to wave. Triple-tap to meet the dragons and Blue Pom.';
+ ui.push(english=>el.innerHTML=english?en:zh)
+}
+function localizeSite(){
+ const en=prismLanguage.en;
+ document.title=en?'Prism · A fluffy desktop whale for Windows, Mac and Linux':'Prism 小鲸鱼 · 桌宠下载与在线体验';
+ ui.forEach(fn=>fn(en));
+ $('#language').textContent=en?'简体中文':'English';
+ $('#language').lang=en?'zh-CN':'en';
+ $('#language').setAttribute('aria-label',en?'切换至简体中文':'Switch to English');
+}
+let chosenOs='';
 function choose(os){
- const [name,file,info,help]=systems[os],online=os==='web';
+ chosenOs=os;
+ const en=prismLanguage.en;
+ const [name,file,info,help]=(en?englishSystems:systems)[os],online=os==='web';
+ const demo='../?lang='+prismLanguage.value;
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));
- setLink('.primary',online?'../':download+file,online?'play':'down',online?'直接在线玩':'下载 '+name);
- setLink('.secondary',online?download+file:'../',online?'down':'play',online?'下载离线包':'在线试玩');
+ setLink('.primary',online?demo:download+file,online?'play':'down',en?name:online?'直接在线玩':'下载 '+name);
+ setLink('.secondary',online?download+file:demo,online?'down':'play',en?(online?'Offline ZIP':'Try online'):(online?'下载离线包':'在线试玩'));
  $('#info').textContent=info;
  $('#help').textContent=help;
  $('.guide details').open=false;
- $('.guide summary').textContent=online?'仅限页面内互动，无悬浮或定时问候':os==='windows'?'安装与兼容说明':os==='mac'?'未经 Apple 公证 · 尚未真机测试':'依赖与运行说明 · 尚未真机测试';
+ $('.guide summary').textContent=en?
+  ({windows:'Setup and requirements',mac:'Unnotarized preview · Pending Mac testing',linux:'Requirements · Pending Linux testing',web:'Browser only · No overlay or reminders'})[os]:
+  (online?'仅限页面内互动，无悬浮或定时问候':os==='windows'?'安装与兼容说明':os==='mac'?'未经 Apple 公证 · 尚未真机测试':'依赖与运行说明 · 尚未真机测试');
 }
+localizeSite();
+$('#language').onclick=()=>{prismLanguage.switch();localizeSite();choose(chosenOs);show(index);draw()};
+
 buttons.forEach(b=>b.onclick=()=>choose(b.dataset.os));
 const platform=navigator.userAgentData?.platform||navigator.platform||'';
 const mobile=/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent)||(/Mac/.test(platform)&&navigator.maxTouchPoints>1);
@@ -32,7 +104,7 @@ function show(k){
  const current=forms[k];
  forms.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
  const pet=$('#friend');pet.src=current.firstChild.src;
- pet.alt=$('#pose').textContent=current.dataset.name;
+ pet.alt=$('#pose').textContent=prismLanguage.en?enText[current.dataset.name]:current.dataset.name;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pet.animate([{transform:'scale(.91)'},{transform:'scale(1.035)',offset:.62},{transform:'scale(1)'}],{duration:340,easing:'ease-out'});
 }
 forms.forEach((b,i)=>b.onclick=()=>show(i));
@@ -79,5 +151,5 @@ function night(cv,mini=false){
  }
  c.globalAlpha=1;c.globalCompositeOperation='source-over'
 }
-const draw=()=>night($('#sky'));
+const draw=()=>night($('#sky'));show(0);
 draw();let resize;addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(draw,80)});

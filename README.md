@@ -1,54 +1,72 @@
-<p align="center"><a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/"><img src="docs/download/banner.png" width="100%" alt="Prism 小鲸鱼 · 三种配色，四种形态 · 打开下载页"></a></p>
+**English**　·　[简体中文](README.zh-CN.md)
+
+<p align="center"><a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/?lang=en"><img src="docs/download/banner-en.png" width="100%" alt="Prism · A fluffy desktop whale"></a></p>
 
 <p align="center">
-  <a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Windows.zip"><img width="166" alt="下载 Windows 版" src="docs/download/windows.png"></a>
-  <a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-macOS-Universal.zip"><img width="166" alt="下载 macOS 预览版" src="docs/download/mac.png"></a>
-  <a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Linux.tar.gz"><img width="166" alt="下载 Linux 预览版" src="docs/download/linux.png"></a>
-  <a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/"><img width="166" alt="在线试玩" src="docs/download/web.png"></a>
+  <a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Windows.zip"><img width="166" alt="Download for Windows" src="docs/download/windows-en.png"></a>
+  <a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-macOS-Universal.zip"><img width="166" alt="Download the macOS preview" src="docs/download/mac-en.png"></a>
+  <a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Linux.tar.gz"><img width="166" alt="Download the Linux preview" src="docs/download/linux-en.png"></a>
+  <a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/?lang=en"><img width="166" alt="Try Prism online" src="docs/download/web-en.png"></a>
 </p>
 
-<p align="center"><a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/"><b>按设备选择下载</b></a>　·　<a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Web.zip">网页离线包</a>　·　<a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1">给作者留言</a></p>
+<p align="center"><a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/?lang=en"><b>Choose your platform</b></a>　·　<a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/Prism-demo-en.mp4">13-second demo</a>　·　<a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Web.zip">Offline web edition</a>　·　<a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1">Feedback</a></p>
 
-**Prism 小鲸鱼** 会追着光标看，拖动时留下一串泡泡。每天 09:30 它用西语问早。到了工作日 17:45，它会探头说「快下班了，加油！」
+**Prism** is a little desktop whale that follows your cursor with its eyes. Drag it across the screen to leave a trail of bubbles, or triple-click to meet two sleepy dragons and a tiny ball of fluff in a knitted hat.
 
-Windows 版已在本机验证。Mac 和 Linux 为预览版，尚未真机验证。Mac 版未经 Apple 开发者签名和公证。
+**New in [v1.9.0](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.9.0)**　Choose English or Simplified Chinese during adoption. To switch later, right-click Prism or open **•••** in the browser. Your name, hue and current form stay the same.
 
-<details>
-<summary><b>安装步骤与系统要求</b></summary>
+## Get started
 
-- **Windows 10 / 11**　解压后双击 `Prism.exe`，需要 .NET Framework 4.8。
-- **macOS 12 及以上**　Apple 芯片和 Intel 共用一个包。解压后打开 `Prism.app`。若系统拦截，可直接在线试玩。
-- **Linux**　在解压出的 Prism 文件夹运行 `./Prism`，需要 Python 3、PyGObject、GTK 3 和 WebKitGTK 4.1。建议使用 X11 或 XWayland，部分桌面环境可能限制移动和置顶。
-- **手机、平板和电脑浏览器**　点「在线试玩」，或解压网页离线包后打开 `Prism.html`。仅在页面内互动，无跨应用悬浮和定时问候。
+[Try Prism in your browser](https://meissenwan-ops.github.io/Prism-Desktop-Pet/?lang=en) on a phone, tablet or computer. No account required. For a floating companion and scheduled greetings, choose a desktop build.
 
-</details>
+- **[Windows 10 and 11](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Windows.zip)** · Unzip and open `Prism.exe`. Requires .NET Framework 4.8. Tested locally on Windows.
+- **[macOS 12+ preview](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-macOS-Universal.zip)** · Unzip and open `Prism.app` on Apple silicon or Intel. This build has no Developer ID signature or Apple notarization. If macOS blocks it, try the browser edition.
+- **[Linux preview](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Linux.tar.gz)** · Extract the archive and run `./Prism` in the Prism folder. Requires Python 3, PyGObject, GTK 3 and WebKitGTK 4.1. X11 or XWayland is recommended.
+- **[Offline browser edition](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Web.zip)** · Unzip and open `Prism.html`. This edition stays in the browser tab and has no scheduled messages.
 
-<details>
-<summary><b>关于领养和换色</b></summary>
+The Mac and Linux desktop windows still need testing on those systems. Each archive includes an English guide and a Chinese guide.
 
-第一次打开时选择初始配色、微调色相，再取一个 1 至 12 个字符的名字。名字和色相确认后固定，三种配色随时可以切换。重新打开时会穿上初次见面时的那件。
-
-领养记录保存在当前设备或浏览器，不跨平台同步。清除网站数据、更换浏览器或文件位置可能需要重新领养。
-
-</details>
-
-## 一只鲸鱼，四种形态
+## One pet, four forms
 
 <div align="center">
-  <img src="media/spring.png" width="29%" alt="春水流光"><img src="media/blue.png" width="29%" alt="深蓝毛绒"><img src="media/pink.png" width="29%" alt="浅樱粉">
-  <p>春水流光　·　深蓝毛绒　·　浅樱粉</p>
-  <img src="media/frost.png" width="29%" alt="长发小龙男"><img src="media/snow.png" width="29%" alt="小龙女"><img src="media/pom.png" width="29%" alt="蓝帽毛球">
-  <p>长发小龙男　·　小龙女　·　蓝帽毛球</p>
+  <img src="media/spring.png" width="27%" alt="Spring Tide"><img src="media/blue.png" width="27%" alt="Deep Blue"><img src="media/pink.png" width="27%" alt="Blossom Pink">
+  <p>Spring Tide　·　Deep Blue　·　Blossom Pink</p>
+  <img src="media/frost.png" width="27%" alt="White dragon boy"><img src="media/snow.png" width="27%" alt="White dragon girl"><img src="media/pom.png" width="27%" alt="Blue Pom">
+  <p>White dragon boy　·　White dragon girl　·　Blue Pom</p>
 </div>
 
-- **换外衣**　把光标移到鲸鱼上滚动滚轮。春水流光的绒毛会慢慢变色，做动作不会换掉你挑的外衣。
-- **打招呼与变身**　轻点一下打招呼，双击让它跳起来。快速连点三下，鲸鱼就会变成小龙男。继续三击，依次遇见小龙女、蓝帽毛球，再回到鲸鱼。
-- **找尾巴**　按右键左右拖动蓝帽毛球，或者按住 Shift 用左键拖动。松手三秒后，它会慢慢转回正面。触屏上可以长按后左右拖，也可以点「转一圈」。
-- **搬家**　拖到屏幕顶端就松手，它会掉下来弹几下。停满一秒再松手，它会悬在那里。右键菜单可以调整大小、切换置顶或退出。
-- **陪你工作**　小白龙会跟着光标看，困了就趴下吐泡泡，轻点就能叫醒。桌面版每天 09:30 用西语问早，悬停可看中文，周一至周五 17:45 给你打气。问候按当地时间显示，记得让程序保持运行。
+**Adopt your whale.** Pick a starting color, adjust the hue and enter a name with 1–12 characters. Check the preview before confirming. The name and hue are permanent for that local record. You can switch among all three whale colors whenever you like. Prism wears the original color when you reopen it.
 
-## 你想让它学会什么？
+| Try this | What happens |
+| --- | --- |
+| Tap once, twice or three times | Wave, jump or change form. Triple-tap again to cycle back to the whale. |
+| Scroll over the whale or tap **Color** | Switch colors. Spring Tide changes gradually while your whale rests. |
+| Drag to the top of the screen | Release to bounce. Hold for one second before releasing to hover. |
+| Right-drag or Shift-drag Blue Pom | Turn the toy through 360°. On touchscreens, hold and drag sideways or tap **Spin**. |
+| Let a dragon rest | Watch it fall asleep and blow bubbles. Tap to wake it. After 90 seconds of inactivity, Prism returns to whale form. |
 
-欢迎在 [Prism 留言板](https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1) 留下想法，也可以给喜欢的建议点个 👍。**作者会参考大家的留言，不定期把大家想要的功能加进新版本。**
+## While you work
 
-下载无需登录。留言需要 GitHub 账号。遇到故障时可以 [单独报告问题](https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/new?template=bug.yml)，请写明系统和操作步骤，截图里记得遮住个人信息。
+Keep the desktop app running to receive a Spanish greeting at **9:30 AM** local time. Hover over Prism or the speech bubble for a translation in your chosen language. At **5:45 PM** on weekdays, Prism offers a little encouragement. Messages fade automatically.
+
+<details>
+<summary><b>Where does Prism save my choices?</b></summary>
+
+Your adoption stays on this device, in the desktop profile or the current browser. Profiles do not sync across devices or editions. Clearing browser data, switching browsers or moving an offline file may require a new adoption.
+
+</details>
+
+<details>
+<summary><b>Which file should I download?</b></summary>
+
+Choose the archive for your operating system above. The “Source code” archives on GitHub contain this public distribution repository. Use the named Prism packages to run the desktop app. To update, quit the older app before starting the new one.
+
+</details>
+
+## Tell Meissen what Prism should learn next
+
+[Suggest a feature](https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1) or give an idea you like a 👍. The creator periodically adds features requested in the feedback thread. English and Chinese are both welcome.
+
+[Report a bug](https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/new?template=bug-en.yml) · [Release history](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases)
+
+Downloading is public. Commenting requires a GitHub account. Please hide personal information in screenshots.

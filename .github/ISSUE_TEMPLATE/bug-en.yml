@@ -1,0 +1,23 @@
+name: Report a bug
+description: Tell us about a problem with Prism on desktop or in a browser.
+title: "[Bug] "
+body:
+  - type: input
+    id: system
+    attributes:
+      label: Operating system or browser
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04 (X11), Safari on iPhone
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Prism version and download
+      placeholder: v1.9.0 · Prism-Windows.zip
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Please include the steps to reproduce, what you expected and what happened. Hide personal information in screenshots.
+    validations:
+      required: true
