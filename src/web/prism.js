@@ -40,7 +40,6 @@ const english={
  '请允许本地存储，再确认领养。':'Enable local storage to save your adoption.',
  '无法读取领养信息，请检查本地存储。':'Could not read your adoption. Check local storage.',
  '没能载入动画。请用新版浏览器打开完整文件。':'Could not load the animation. Try a newer browser with the full file.',
- '长按后左右拖动，看一圈小尾巴':'Press and hold, then drag sideways to see the tail.',
  '点一下打招呼，点两下跳起，连点三下变身':'Tap to wave, double-tap to jump, triple-tap to transform.',
  '右键拖动或按住 Shift 拖动毛球转身。连点三下变回鲸鱼。':'Right-drag or Shift-drag to spin Blue Pom. Triple-tap to return to the whale.',
  '点一下打招呼，双击跳起，三击变身。滚动滚轮换色，拖到顶端松手看弹跳。':'Tap to wave, double-tap to jump, triple-tap to transform. Scroll to change color. Drag to the top and release to bounce.',
@@ -198,15 +197,27 @@ function reset(){
   const layer=$('stars');layer.width=innerWidth;layer.height=innerHeight;
 }
 window.addEventListener('resize',()=>{if(!view.hidden)reset()});
+function spinPrompt(){
+  const touch=matchMedia('(pointer: coarse)').matches;
+  if(touch)return prismLanguage.en?'Hold me, then drag sideways for a 360° spin!':'长按我，左右拖动试试转 360°！';
+  return prismLanguage.en?"Right-drag me sideways for a 360° spin!":"按住右键左右拖我，试试转 360°！";
+}
+let spinTip=false;
+function hideSpinTip(){if(spinTip)hide()}
 function dress(){
   $('subtitle').textContent=tr(form?shapes[form]:colors[palette]);
   $('dye').hidden=!!form;$('spin').hidden=form!==3;
-  $('hint').textContent=form===3?tr('长按后左右拖动，看一圈小尾巴'):tr('点一下打招呼，点两下跳起，连点三下变身');
+  $('hint').textContent=form===3?spinPrompt():tr('点一下打招呼，点两下跳起，连点三下变身');
   pet.style.filter=form?'none':'hue-rotate('+selected.hue+'deg)';
   pet.setAttribute('aria-label',selected.name+' · '+$('subtitle').textContent);
 }
 function change(){
-  form=(form+1)%4;clicks=0;action=0;at=now();swirl=0;auto=spun=-5000;dress();splash(14)
+  hideSpinTip();
+  form=(form+1)%4;clicks=0;action=0;at=now();swirl=0;auto=spun=-5000;dress();splash(14);
+  if(native && form===3 && bubble.hidden){
+    say(spinPrompt(),'',5800);
+    spinTip=true;
+  }
 }
 function dye(direction){
   if(form)return;
@@ -274,7 +285,7 @@ addEventListener('pointermove',e=>{
     held.drag=true
   }
   at=t;clicks=0;
-  if(held.spin){auto=-5000;spun=t;swirl=held.angle+(e.clientX-held.local)*96/240;return}
+  if(held.spin){hideSpinTip();auto=-5000;spun=t;swirl=held.angle+(e.clientX-held.local)*96/240;return}
   const tx=cap(held.ox+dx,native?-x:0,bounds.w-(native?innerWidth-x:size)),ty=cap(held.oy+dy,ceiling(),floor());
   if(ty<=ceiling()+12){if(edge<0)edge=t}else edge=-1;
   held.dir=dx>0?1:2;place(tx,ty);
@@ -310,11 +321,12 @@ function placeText(){
   bubble.style.top=px(cap(y-bubble.offsetHeight+size*.14,3,innerHeight-bubble.offsetHeight-4))
 }
 function say(msg,cn,duration){
+  spinTip=false;
   clearTimeout(dismiss);clearTimeout(waitFade);text=msg;translation=cn;
   bubble.hidden=false;bubble.style.opacity=1;bubble.textContent=msg;placeText();tell('speech',1);
   dismiss=setTimeout(()=>{bubble.style.opacity=0;waitFade=setTimeout(hide,500)},duration-500)
 }
-function hide(){clearTimeout(dismiss);clearTimeout(waitFade);bubble.hidden=true;tell('speech',0)}
+function hide(){spinTip=false;clearTimeout(dismiss);clearTimeout(waitFade);bubble.hidden=true;tell('speech',0)}
 bubble.onclick=hide;
 for(const el of [pet,bubble]){
   el.onpointerenter=()=>{if(!bubble.hidden&&translation){bubble.textContent=translation;placeText()}};

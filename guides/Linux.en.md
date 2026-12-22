@@ -1,4 +1,4 @@
-Prism 1.9.0
+Prism 1.9.1
 
 Linux desktop preview
 Extract the archive. In the Prism directory run ./Prism or

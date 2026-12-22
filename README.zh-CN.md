@@ -11,7 +11,11 @@
 
 <p align="center"><a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/?lang=zh"><b>按设备选择下载</b></a>　·　<a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Web.zip">网页离线包</a>　·　<a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1">给作者留言</a></p>
 
-**v1.9.0 支持中英文切换。** 领养时在右上角切换语言。领养后，右键点击桌宠或打开网页的「•••」菜单。切换语言会保留名字、色相和当前形态。[看 13 秒演示](https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/Prism-demo.mp4) · [版本记录](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases)
+**[v1.9.1](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.9.1)**　打开试玩页就能看到三只鲸鱼。**只有蓝帽毛球能转 360°**，按住右键或用手指长按，左右拖动找找它的兔尾巴。
+
+[阅读源码](src) · [构建和测试](BUILDING.md#简体中文) · [更新记录](CHANGELOG.md) · [版权说明](RIGHTS.md)
+
+**中英文切换**　领养时在右上角切换语言。领养后，右键点击桌宠或打开网页的「•••」菜单。切换语言会保留名字、色相和当前形态。[看 13 秒演示](https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/Prism-demo.mp4) · [版本记录](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases)
 
 **Prism 小鲸鱼** 会追着光标看，拖动时留下一串泡泡。每天 09:30 它用西语问早。到了工作日 17:45，它会探头说「快下班了，加油！」
 
@@ -56,3 +60,9 @@ Windows 版已在本机验证。Mac 和 Linux 为预览版，尚未真机验证�
 欢迎在 [Prism 留言板](https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1) 留下想法，也可以给喜欢的建议点个 👍。**作者会参考大家的留言，不定期把大家想要的功能加进新版本。**
 
 下载无需登录。留言需要 GitHub 账号。遇到故障时可以 [单独报告问题](https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/new?template=bug.yml)，请写明系统和操作步骤，截图里记得遮住个人信息。
+
+## 研究源码
+
+从 v1.9.1 起，GitHub 每个新版的 Source code 压缩包包含应用源码、运行素材和构建工具。可以从 [Windows](src/windows)、[网页](src/web)、[macOS](src/macos)、[Linux](src/linux) 分别阅读。运行 `python tools/build.py web`，再打开 `build/Prism.html` 即可体验网页版。[构建指南](BUILDING.md#简体中文) · [测试](tests)
+
+源代码和角色素材公开供阅读、研究。作者保留版权，暂未额外授权。[查看版权说明](RIGHTS.md)

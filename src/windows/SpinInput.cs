@@ -27,7 +27,7 @@ partial class Prism {
   double delta=screenX-spinStartX;
   if(!spinMoved){
    if(Math.Abs(delta)<5)return;
-   spinMoved=true;spinVisible=true;
+   HideSpinHint();spinMoved=true;spinVisible=true;
    taps=0;lastTap=-2000;Play(0);
   }
   double turns=spinStartAngle+delta/SpinDistance;

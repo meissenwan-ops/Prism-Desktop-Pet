@@ -10,6 +10,7 @@ using System.Windows.Automation;
 // A non-activating, owned speech bubble. No tray or system notifications.
 sealed class SpeechCloud : Window {
  readonly PetMessage item;
+ public bool SpinHint {get;set;}
  readonly TextBlock note;
  readonly Canvas surface;
  readonly System.Windows.Shapes.Path tail;
@@ -128,7 +129,7 @@ sealed class SpeechCloud : Window {
    Translate(t<keepUntil);
   }
   long age=t-opened;
-  int life=item.Spanish?15000:11000;
+  int life=SpinHint?5800:item.Spanish?15000:11000;
   if(age>=life){Close();return;}
   double u=Math.Max(0,Math.Min(1,Math.Min(age/190.0,(life-age)/450.0)));
   double opacity=u*u*(3-2*u);

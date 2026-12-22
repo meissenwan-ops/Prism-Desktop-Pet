@@ -1,4 +1,4 @@
-Prism 1.9.0
+Prism 1.9.1
 
 Windows 10 and 11
 Extract the ZIP, then open Prism.exe. Requires .NET Framework 4.8.

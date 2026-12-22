@@ -13,7 +13,11 @@
 
 **Prism** is a little desktop whale that follows your cursor with its eyes. Drag it across the screen to leave a trail of bubbles, or triple-click to meet two sleepy dragons and a tiny ball of fluff in a knitted hat.
 
-**New in [v1.9.0](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.9.0)**　Choose English or Simplified Chinese during adoption. To switch later, right-click Prism or open **•••** in the browser. Your name, hue and current form stay the same.
+**[v1.9.1](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.9.1)**　The three whales appear while the animations load. **Only Blue Pom turns 360°.** Right-drag sideways or press and hold on a touchscreen to find its little bunny tail.
+
+[Browse the source](src) · [Build and test](BUILDING.md) · [Changelog](CHANGELOG.md) · [Rights](RIGHTS.md)
+
+Choose English or Simplified Chinese during adoption. To switch later, right-click Prism or open **•••** in the browser. Your name, hue and current form stay the same.
 
 ## Get started
 
@@ -59,9 +63,15 @@ Your adoption stays on this device, in the desktop profile or the current browse
 <details>
 <summary><b>Which file should I download?</b></summary>
 
-Choose the archive for your operating system above. The “Source code” archives on GitHub contain this public distribution repository. Use the named Prism packages to run the desktop app. To update, quit the older app before starting the new one.
+Choose the archive for your operating system above. Starting with v1.9.1, the “Source code” archives include the application source, assets and build tools. Use the named Prism packages to run the desktop app. To update, quit the older app before starting the new one.
 
 </details>
+
+## Study the source
+
+Explore [Windows](src/windows), [the browser game](src/web), [macOS](src/macos) and [Linux](src/linux). Run `python tools/build.py web` and open `build/Prism.html` to try it locally. [Build instructions](BUILDING.md) · [Tests](tests)
+
+Meissen has made the source and artwork available for study. All rights reserved. [Read the permissions notice](RIGHTS.md).
 
 ## Tell Meissen what Prism should learn next
 

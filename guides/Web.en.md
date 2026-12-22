@@ -1,4 +1,4 @@
-Prism 1.9.0
+Prism 1.9.1
 
 Web edition
 Unzip and open Prism.html in a modern browser, or play online at

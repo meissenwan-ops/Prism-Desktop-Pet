@@ -30,10 +30,18 @@ partial class Prism {
  int form=0;
  bool dragon { get { return form==1||form==2; } }
 
+ void HideSpinHint(){
+  if(speech!=null&&speech.SpinHint)speech.Close();
+ }
  void ChangeForm(int next,long t){
+  HideSpinHint();
   if(spinVisible||spinDown)ResetSpin();
   form=next;dragonAt=t;lastTap=-2000;taps=0;pawUntil=0;
   Touch(t);Play(0);bubbles.Pop(t);
+  if(puff&&IsVisible&&speech==null){
+   Say(new PetMessage("按住右键左右拖我，试试转 360°！"));
+   speech.SpinHint=true;
+  }
  }
  // Preserve the resting silhouette when a blink switches cells in the atlas.
  // Only the two eye regions move. Feather a narrow border on these opaque patches.

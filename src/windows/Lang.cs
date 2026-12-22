@@ -57,6 +57,7 @@ static class Lang {
    case "无法读取这台电脑上的领养记录。请使用最初领养它的 Windows 账户。原记录已保留。": return "We could not read your adoption record. Open Prism with the original Windows account. Your record has been kept.";
    case "无法保存领养记录，请确认当前账户可以写入本地应用数据文件夹。已有记录不会被覆盖。": return "We could not save the adoption. Check write access to your local app data folder. Existing records are safe.";
    case "Prism 暂时无法启动。请把程序保存到本机后重新打开。": return "Prism could not start. Save the app to a local folder and try again.";
+   case "按住右键左右拖我，试试转 360°！": return "Right-drag me sideways for a 360° spin!";
    case "早安，亲爱的！": return "Good morning, dear!";
    case "早呀，我的小太阳！": return "Hello, sunshine!";
    case "祝你今天过得开心！": return "Have a lovely day!";

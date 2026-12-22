@@ -319,6 +319,8 @@ partial class Prism {
   }
   Check(palette==initial);
   ChangeForm(1,t);WheelColor(120);Check(form==1&&palette==initial);
-  ChangeForm(2,t);Check(dragon);ChangeForm(3,t);Check(puff);ChangeForm(0,t);
+  ChangeForm(2,t);Check(dragon);ChangeForm(3,t);Check(puff && speech!=null && speech.SpinHint);
+  BeginSpin(0,t);UpdateSpin(60,t+80);Check(speech==null);EndSpin(t+120);
+  ChangeForm(0,t);Check(speech==null);
  }
 }

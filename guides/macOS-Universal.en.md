@@ -1,4 +1,4 @@
-Prism 1.9.0
+Prism 1.9.1
 
 macOS preview for Apple silicon and Intel, targeting macOS 12 or later
 Unzip, move Prism.app to Applications and open it. This preview has not
