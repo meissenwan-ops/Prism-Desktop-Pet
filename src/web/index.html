@@ -22,7 +22,7 @@ h1{margin:0 0 5px;font-size:25px}p{margin:0 0 14px;color:#546684}small{font-size
 #choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #choices button{font-size:clamp(12px,3.1vw,14px);padding:0 0 8px;background:#e2f6f7;border:2px solid transparent}#choices button:nth-child(2){background:#e7ebff}#choices button:nth-child(3){background:#fbeef4}
 #choices [aria-pressed="true"]{border-color:var(--accent);color:#1d3788}
-#choices canvas{display:block;width:100%;margin:-5% auto 4%;pointer-events:none}
+#choices img{display:block;width:100%;height:auto;margin:-5% auto 4%;pointer-events:none}
 input{width:100%;accent-color:var(--accent)}
 input[type=text]{border:1px solid #cad6e8;border-radius:12px;padding:10px 12px;font-size:16px;margin-bottom:8px;background:white}
 #warning{color:#a33650;margin-top:6px}
@@ -49,6 +49,8 @@ html[lang="en"] #dock button{padding-inline:10px}
 html[lang="en"] #hint{max-width:410px}
 @media(max-width:380px){.card{padding:15px}h1{font-size:20px}#setup{padding:10px}#buttons button{font-size:13px;padding:9px 10px}#languageSetup{font-size:11px}#choices{gap:4px}#dock button{font-size:14px}}
 .native .card{padding:20px 23px}
+#retryMotion{position:fixed;z-index:8;right:12px;bottom:8px;background:#fff;color:#314fba;box-shadow:0 1px 8px #1e37892b;font-size:13px;padding:6px 10px}
+@media(max-width:660px){#retryMotion{right:8px;top:5px;bottom:auto}#stage:not([hidden])~#retryMotion{top:auto;bottom:76px}}
 </style>
 </head>
 <body>
@@ -56,9 +58,9 @@ html[lang="en"] #hint{max-width:410px}
 <button id="languageSetup" type="button">English</button><h1>领养一只小鲸鱼</h1>
 <p>先选一件外衣，以后三种颜色都能换。</p>
 <div id="choices">
-<button aria-pressed="false"><canvas width="192" height="208"></canvas>春水流光</button>
-<button aria-pressed="true"><canvas width="192" height="208"></canvas>深蓝毛绒</button>
-<button aria-pressed="false"><canvas width="192" height="208"></canvas>浅樱粉</button>
+<button aria-pressed="false"><img width="192" height="208" alt="" src="__SPRING__">春水流光</button>
+<button aria-pressed="true"><img width="192" height="208" alt="" src="__BLUE__">深蓝毛绒</button>
+<button aria-pressed="false"><img width="192" height="208" alt="" src="__PINK__">浅樱粉</button>
 </div>
 <label for="hue">微调色相<span><output id="value">0°</output> · <button id="reset">重置</button></span></label>
 <input type="range" id="hue" min="-180" max="180" value="0">
@@ -77,8 +79,10 @@ html[lang="en"] #hint{max-width:410px}
 <nav id="dock"><button id="dye">换色</button><button id="morph">变身</button><button id="spin" hidden aria-pressed="false">转一圈</button><button id="more" aria-label="大小和帮助">•••</button></nav>
 <div id="menu" hidden><button data-size="120">小号</button><button data-size="172">中号</button><button data-size="232">大号</button><button class="desktop" id="top">切换置顶</button><button id="languageMenu">English</button><button id="help">怎么玩</button><button class="desktop" id="quit">退出 Prism</button><button id="done">收起</button></div>
 </main>
+<button id="retryMotion" type="button" hidden>重新加载动画</button>
 <script>
-const textures=['data:image/webp;base64,__SPRITES__','data:image/webp;base64,__TURN__'];
+const extraPreviews=['__FROST__','__SNOW__','__POM__'];
+const textures=['__SPRITES__','__TURN__'];
 /*GAME*/
 </script>
 </body></html>

@@ -64,6 +64,7 @@ function localizeApp(){
   localized.forEach(fn=>fn());
   for(const id of ['languageSetup','languageMenu'])$(id).textContent=prismLanguage.en?'简体中文':'English';
   if(ready)step(confirming);
+  refreshRetry();
   if(!view.hidden){hide();dress()}
  }
  update();
@@ -77,7 +78,51 @@ const host=window.webkit?.messageHandlers?.prism;
 const native=!!host, tell=(k,...args)=>host?.postMessage([k,...args].join(' '));
 const pet=$('pet'),ctx=pet.getContext('2d'),view=$('stage'),menu=$('menu'),bubble=$('bubble');
 document.body.classList.toggle('native',native);
-const imgs=textures.map(src=>Object.assign(new Image(),{src}));
+// Static artwork is embedded in the document, so even a fully offline
+// connection after first paint can still show all the characters.
+const previews = Array.from(document.querySelectorAll('#choices img'));
+for (const src of extraPreviews) {
+  const im = new Image();
+  im.src = src;
+  previews.push(im);
+}
+const imgs = [null, null];
+const loading = [false, false];
+const failures = new Set();
+
+function refreshRetry() {
+  const button = $('retryMotion');
+  button.hidden = failures.size === 0;
+  button.textContent = prismLanguage.en ? 'Retry animations' : '重新加载动画';
+}
+
+function loadMotion(k) {
+  if (loading[k] || imgs[k]) return;
+  loading[k] = true;
+  const im = new Image();
+  const timer = setTimeout(() => finish(false), 30000);
+  function finish(ok) {
+    clearTimeout(timer);
+    im.onload = im.onerror = null;
+    loading[k] = false;
+    if (ok) {
+      imgs[k] = im;
+      failures.delete(k);
+    } else {
+      failures.add(k);
+    }
+    refreshRetry();
+    if (k === 0) loadMotion(1);
+  }
+  im.onload = () => finish(im.naturalWidth === 1536 && im.naturalHeight === (k ? 2496 : 4160));
+  im.onerror = () => finish(false);
+  const retry = failures.has(k) && !textures[k].startsWith('data:');
+  im.src = textures[k] + (retry ? '?retry=' + Date.now() : '');
+}
+
+$('retryMotion').onclick = () => {
+  for (const k of failures) loadMotion(k);
+};
 const raw=document.createElement('canvas');raw.width=192;raw.height=208;
 const rc=raw.getContext('2d',{willReadFrequently:true});
 const choices=Array.from($('choices').children),colors=['春水流光','深蓝毛绒','浅樱粉'],shapes=['小鲸鱼','长发小龙男','小龙女','蓝帽毛球'];
@@ -91,7 +136,6 @@ function sample(){
   choices.forEach((btn,k)=>{
     btn.setAttribute('aria-pressed',String(k===palette));
     const cv=btn.firstChild;cv.style.filter='hue-rotate('+$('hue').value+'deg)';
-    if(ready){const c=cv.getContext('2d');c.clearRect(0,0,192,208);paint(c,k*48)}
   });
   $('value').textContent=$('hue').value+'°';
 }
@@ -127,11 +171,21 @@ function launch(first){
   if(native){setInterval(greeting,15000);setTimeout(greeting,1200)}
 }
 localizeApp();
-Promise.all(imgs.map(im=>im.decode())).then(()=>{
-  ready=true;sample();step(false);$('accept').disabled=false;
-  try{selected=JSON.parse(localStorage.getItem(profileKey)||'null')}catch{return warn(tr('无法读取领养信息，请检查本地存储。'))}
-  if(selected)launch(false);
-}).catch(()=>warn(tr('没能载入动画。请用新版浏览器打开完整文件。')));
+// Set up immediately. A returning pet may call reset(), so finish
+// initializing the rest of the script before restoring a profile.
+document.addEventListener('DOMContentLoaded', () => {
+  ready = true;
+  sample();
+  step(false);
+  $('accept').disabled = false;
+  loadMotion(0);
+  try {
+    selected = JSON.parse(localStorage.getItem(profileKey) || 'null');
+  } catch {
+    return warn(tr('无法读取领养信息，请检查本地存储。'));
+  }
+  if (selected) launch(false);
+});
 const px=n=>n+'px';
 function layout(){
   pet.style.width=px(size);pet.style.height=px(size*208/192);pet.style.left=px(x);pet.style.top=px(y);placeText()

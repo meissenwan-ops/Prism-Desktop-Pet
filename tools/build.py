@@ -22,14 +22,24 @@ def read(path):
     return path.read_text(encoding="utf8")
 
 
-def web():
+def web(online=False):
     template = read(src / "web/index.html")
     code = "\n".join(read(src / "web" / file) for file in ("prism.js", "render.js"))
     html = template.replace("/*GAME*/", code)
+
+    def inline(path):
+        return "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode()
+
+    for name in ("spring", "blue", "pink", "frost", "snow", "pom"):
+        html = html.replace("__" + name.upper() + "__", inline(src / "web/previews" / (name + ".webp")))
+    if online:
+        html = html.replace("img-src data:", "img-src 'self' data:")
     for token, name in [("__SPRITES__", "poses"), ("__TURN__", "turn")]:
-        data = (root / "docs/animation" / (name + ".webp")).read_bytes()
-        html = html.replace(token, base64.b64encode(data).decode())
-    (build / "Prism.html").write_bytes(html.encode())
+        path = Path("animation") / (name + ".webp")
+        source = path.as_posix() if online else inline(root / "docs" / path)
+        html = html.replace(token, source)
+    output = root / "docs/index.html" if online else build / "Prism.html"
+    output.write_bytes(html.encode())
     return html.encode()
 
 
@@ -63,13 +73,15 @@ def archive(platform, entries):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("targets", nargs="+", choices=["web", "windows", "macos", "linux", "all"])
+    parser.add_argument("targets", nargs="+", choices=["site", "web", "windows", "macos", "linux", "all"])
     targets = set(parser.parse_args().targets)
     build.mkdir(exist_ok=True)
     dist.mkdir(exist_ok=True)
     if "all" in targets:
-        targets = {"web", "windows", "macos", "linux"}
-    if targets - {"windows"}:
+        targets = {"site", "web", "windows", "macos", "linux"}
+    if "site" in targets:
+        web(online=True)
+    if targets - {"windows", "site"}:
         html = web()
     if "web" in targets:
         archive("Web", [("Prism.html", html, 0o644)])

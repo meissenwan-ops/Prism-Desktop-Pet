@@ -1,4 +1,11 @@
-function paint(c,i,im=imgs[0]){c.drawImage(im,i%8*192,Math.floor(i/8)*208,192,208,0,0,192,208)}
+function paint(c, i, im = imgs[0]) {
+  if (im) {
+    c.drawImage(im, i % 8 * 192, Math.floor(i / 8) * 208, 192, 208, 0, 0, 192, 208);
+    return;
+  }
+  const preview = previews[form ? form + 2 : palette];
+  if (preview.complete && preview.naturalWidth) c.drawImage(preview, 0, 0, 192, 208);
+}
 function splash(n){
  for(let i=0;i<n;i++)trail.push({x:x+size*(.2+Math.random()*.6),y:y+size*.74,r:2+Math.random()*6,t:now(),v:Math.random()*2-1});
  if(trail.length>64)trail.splice(0,trail.length-64)
@@ -118,7 +125,9 @@ function draw(t){
    else if(palette===1&&t%4300>=4050)id+=1+Math.floor((t%4300-4050)/50);
    else{iris=palette;flow=palette===0}
  }
- if(flow)springColor(t);else paint(rc,id,imgs[turn?1:0]);
+ if (flow && imgs[0]) springColor(t);
+ else if (turn && !imgs[1]) paint(rc, 152);
+ else paint(rc, id, imgs[turn ? 1 : 0]);
  if(iris>=0)look(iris,dt,dragon?cap((19000-quiet)/1900,0,1):1);
  if(hovering)offset+=5+4*Math.sin(t*.0028);
  if(edge>=0&&t-edge>=1000)scale=1.04;
