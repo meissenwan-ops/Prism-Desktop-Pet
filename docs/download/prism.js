@@ -99,11 +99,41 @@ const platform=navigator.userAgentData?.platform||navigator.platform||'';
 const mobile=/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent)||(/Mac/.test(platform)&&navigator.maxTouchPoints>1);
 choose(mobile?'web':/Win/i.test(platform)?'windows':/Mac/i.test(platform)?'mac':/Linux/i.test(platform)?'linux':'web');
 const forms=[...document.querySelectorAll('.forms button')];let index=0;
+// Warm just the portrait the visitor is about to select. The thumbnails
+// are independent so a slow or failed request never leaves a blank stage.
+const portraits=new Map();
+function preloadPortrait(button){
+ const url=button.dataset.portrait;
+ if(!portraits.has(url)){
+  const image=new Image();
+  image.onload=()=>{
+   if(forms[index]===button)$('#friend').src=image.src;
+  };
+  image.onerror=()=>{
+   portraits.delete(url);
+   if(forms[index]===button)$('#friend').src=button.querySelector('img').src;
+  };
+  image.src=url;
+  portraits.set(url,image);
+ }
+ return portraits.get(url);
+}
+function displayPortrait(button,pet){
+ const image=preloadPortrait(button);
+ if(image.complete && image.naturalWidth)pet.src=image.src;
+ else if(pet.src!==image.src)pet.src=button.querySelector('img').src;
+}
+for(const button of forms){
+ for(const event of ['pointerenter','focus']){
+  button.addEventListener(event,()=>preloadPortrait(button));
+ }
+}
 function show(k){
  index=k;
  const current=forms[k];
  forms.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
- const pet=$('#friend');pet.src=current.firstChild.src;
+ const pet=$('#friend');
+ displayPortrait(current,pet);
  pet.alt=$('#pose').textContent=prismLanguage.en?enText[current.dataset.name]:current.dataset.name;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pet.animate([{transform:'scale(.91)'},{transform:'scale(1.035)',offset:.62},{transform:'scale(1)'}],{duration:340,easing:'ease-out'});
 }
