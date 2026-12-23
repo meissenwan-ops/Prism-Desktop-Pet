@@ -12,9 +12,13 @@ static class Coat {
   }
  }
  public static BitmapSource[] Samples(){
-  var spring=new CroppedBitmap(Load("spring"),new System.Windows.Int32Rect(0,0,192,208));
-  spring.Freeze();
-  return new BitmapSource[]{spring,Load("fur.0.0"),Load("pink")};
+  var sheet=Load("detail");
+  var samples=new BitmapSource[3];
+  for(int i=0;i<samples.Length;i++){
+   samples[i]=new CroppedBitmap(sheet,new System.Windows.Int32Rect(i*576,0,576,624));
+   samples[i].Freeze();
+  }
+  return samples;
  }
  public static BitmapSource Tint(BitmapSource source,int hue){
   return Paint(source,hue,false);

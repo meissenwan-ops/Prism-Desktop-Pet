@@ -36,9 +36,13 @@ function bubbles(t,quiet){
    else ball(c,p.x+f*46*p.v,p.y-f*94,p.r*(1+f*.4),1-f)
  }
 }
-function warp(cx,cy,rx,ry,vx,vy){
+const detailed=document.createElement('canvas');
+detailed.width=576;detailed.height=624;
+const dc=detailed.getContext('2d',{willReadFrequently:true});
+function warp(cx,cy,rx,ry,vx,vy,surface,scale){
+ cx*=scale;cy*=scale;rx*=scale;ry*=scale;
  const left=Math.floor(cx-rx)-1,top=Math.floor(cy-ry)-1,w=Math.ceil(2*rx)+3,h=Math.ceil(2*ry)+3;
- const im=rc.getImageData(left,top,w,h),d=im.data,base=d.slice();
+ const im=surface.getImageData(left,top,w,h),d=im.data,base=d.slice();
  for(let i=1;i<h-1;i++)for(let j=1;j<w-1;j++){
    const a=(j+left-cx)/rx,b=(i+top-cy)/ry,q=Math.min(1,1.45*(1-a*a-b*b));
    if(q<=0)continue;
@@ -49,18 +53,19 @@ function warp(cx,cy,rx,ry,vx,vy){
     d[4*(i*w+j)+k]=((1-f)*base[n]+f*base[n+4])*(1-g)+((1-f)*base[n+4*w]+f*base[n+4*w+4])*g
    }
  }
- rc.putImageData(im,left,top)
+ surface.putImageData(im,left,top)
 }
 const sockets=[
  [70,134,122,134,10.7,11.2],[69,129,122,129,11.6,11.5],[68.6,130.6,122.4,130.5,11.8,11.4],
  [57.5,140,82.5,129.8,5.8,3.9],[58,139.7,83.3,128.8,6.6,5.3],[81,115,108,115,12.8,12.8]
 ];
-function look(i,dt,intensity){
+function look(i,dt,intensity,sharp){
  const [a,b,c,d,w,h]=sockets[i];
  const dx=(mouseX-x)*192/size-(a+c)/2,dy=(mouseY-y)*192/size-(b+d)/2;
  const dist=Math.hypot(dx,dy,54),p=1-Math.exp(-dt/70);
  lookX+=(dx/dist*intensity-lookX)*p;lookY+=(dy/dist*intensity-lookY)*p;
- warp(a,b,w,h,lookX,lookY);warp(c,d,w,h,lookX,lookY)
+ const target=sharp?dc:rc,scale=sharp?3:1;
+ warp(a,b,w,h,lookX,lookY,target,scale);warp(c,d,w,h,lookX,lookY,target,scale)
 }
 const spring=[];
 function springColor(t){
@@ -90,7 +95,7 @@ function draw(t){
  let id=0,offset=1.65*Math.sin(t*.0027),scale=1+.006*Math.sin(t*.003),iris=-1,turn=false,flow=false;
  const dragging=held?.drag&&!held.spin;
  rc.clearRect(0,0,192,208);
- ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,192,208);
+ ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,192,208);
  bubbles(t,quiet);
  if(dragon){
    const phase=quiet%4250;
@@ -125,14 +130,35 @@ function draw(t){
    else if(palette===1&&t%4300>=4050)id+=1+Math.floor((t%4300-4050)/50);
    else{iris=palette;flow=palette===0}
  }
- if (flow && imgs[0]) springColor(t);
- else if (turn && !imgs[1]) paint(rc, 152);
- else paint(rc, id, imgs[turn ? 1 : 0]);
- if(iris>=0)look(iris,dt,dragon?cap((19000-quiet)/1900,0,1):1);
+ // Keep movement in logical coordinates and use the original art for
+ // recurring poses. The small action sheet is also the slow-network fallback.
+ const tile=turn ? -1 : id===0?0:id===48?1:id===96?2:id===152?3:
+   id>=144 && id<152 ? id-140 : -1;
+ let sharp=false;
+ if(turn && imgs[1]){
+   dc.clearRect(0,0,576,624);
+   dc.drawImage(imgs[1],id%8*384,Math.floor(id/8)*416,384,416,0,0,576,624);
+   sharp=true;
+ }else if(tile>=0 && imgs[2]){
+   dc.clearRect(0,0,576,624);
+   dc.drawImage(imgs[2],tile%4*576,Math.floor(tile/4)*624,576,624,0,0,576,624);
+   if(flow && imgs[0]){
+     springColor(t);
+     dc.globalCompositeOperation='color';
+     dc.drawImage(raw,0,0,576,624);
+     dc.globalCompositeOperation='destination-in';
+     dc.drawImage(imgs[2],0,0,576,624,0,0,576,624);
+     dc.globalCompositeOperation='source-over';
+   }
+   sharp=true;
+ }else if(flow && imgs[0])springColor(t);
+ else if(turn)paint(rc,152);
+ else paint(rc,id);
+ if(iris>=0)look(iris,dt,dragon?cap((19000-quiet)/1900,0,1):1,sharp);
  if(hovering)offset+=5+4*Math.sin(t*.0028);
  if(edge>=0&&t-edge>=1000)scale=1.04;
  if(t-landed<170)scale-=.072*Math.sin((t-landed)*Math.PI/170);
- ctx.save();ctx.translate(96,200+offset);ctx.scale(scale,scale);ctx.drawImage(raw,-96,-200);ctx.restore();
+ ctx.save();ctx.translate(96,200+offset);ctx.scale(scale,scale);ctx.drawImage(sharp?detailed:raw,-96,-200,192,208);ctx.restore();
  if(dragon&&quiet>=23000){
    const f=((quiet-23000)%4100)/2700;
    if(f<1)ball(ctx,72-17*f,149+offset-30*f,2+f*10,Math.sin(f*Math.PI))

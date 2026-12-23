@@ -22,7 +22,7 @@ await page.click('#languageSetup');assert.notEqual(await read('prismLanguage.val
 assert.equal(await page.inputValue('#name'),'Luna');await page.click('#languageSetup');await page.fill('#name','');
 await page.click('#accept');assert(await page.isVisible('#warning'));
 await page.click('#choices button:first-child');await page.fill('#name','小星星');await page.click('#accept');
-await page.click('#back');await page.click('#accept');await page.click('#accept');await page.waitForSelector('#pet');
+await page.click('#back');await page.click('#accept');assert(await page.isDisabled('#accept'));await page.check('#ack');await page.click('#accept');await page.waitForSelector('#pet');
 if(native)await page.setViewportSize({width:304,height:310});
 await page.waitForTimeout(550);await snap('-whale');assert.equal(await read('palette'),0);
 const data=async()=>read("pet.toDataURL().slice(-4500)");

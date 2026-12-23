@@ -7,7 +7,7 @@ partial class Prism {
  readonly BitmapSource[] turns=new BitmapSource[SpinSteps];
  // Decode and premultiply once at startup. Turning only swaps the image source.
  void LoadTurns(){
-  const int columns=8, w=192, h=208;
+  const int columns=8, w=384, h=416;
   var atlas=Coat.Load("turn");
   if(atlas.PixelWidth!=columns*w||atlas.PixelHeight*columns!=SpinSteps*h)
    throw new InvalidOperationException("Unexpected turntable sheet");
@@ -22,7 +22,7 @@ partial class Prism {
  }
  void ShowPose(int id,Point mouse,long t,double dt,uint[] coat=null){
   int step=SpinFrame(t);
-  if(step<0){LookAt(id,mouse,t,dt,coat);return;}
+  if(step<0){if(!TryDetail(id,mouse,t,dt,coat))LookAt(id,mouse,t,dt,coat);return;}
   if(face.Source!=turns[step])face.Source=turns[step];
   displayed=-1;
  }

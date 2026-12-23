@@ -15,8 +15,8 @@ dotnet = Path(os.environ["WINDIR"]) / "Microsoft.NET"
 framework = next(dotnet / f / "v4.0.30319" for f in ("Framework64", "Framework")
                  if (dotnet / f / "v4.0.30319/csc.exe").is_file())
 assets = sorted((src / "assets").glob("*.png"))
-if len(assets) != 50:
-    raise ValueError("Expected 50 PNG resources")
+if len(assets) != 51:
+    raise ValueError("Expected 51 PNG resources")
 exe = out / "Prism.exe"
 args = [framework / "csc.exe", "/nologo", "/target:winexe", "/optimize+", "/codepage:65001",
         f"/out:{exe}", f"/win32icon:{src / 'assets/prism.ico'}",

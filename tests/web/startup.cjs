@@ -18,7 +18,7 @@ async function check(browser, touch) {
   await page.route('https://prism.test/**', async route => {
     const file = new URL(route.request().url()).pathname;
     if (file === '/') return route.fulfill({path:path.join(docs,'index.html')});
-    if (!['/animation/poses.webp','/animation/turn.webp'].includes(file)) return route.abort();
+    if (!['/animation/poses.webp','/animation/turn2.webp','/animation/detail.webp'].includes(file)) return route.abort();
     if (mode === 'stall') await pause;
     if (mode === 'fail') return route.abort();
     return route.fulfill({path:path.join(docs,file),contentType:'image/webp'});
@@ -31,6 +31,7 @@ async function check(browser, touch) {
   await page.fill('#name','Luna');
   await page.click('#choices button:first-child');
   await page.click('#accept');
+  assert(await page.isDisabled('#accept'));await page.check('#ack');
   await page.click('#accept');
   const visible = () => page.waitForFunction(()=>{
     const cv=document.querySelector('#pet');
@@ -48,7 +49,7 @@ async function check(browser, touch) {
   if(browser.browserType()===chromium) await page.screenshot({path:path.join(docs,'../build/blue-pom-'+lang+'.png')});
   mode='fail';
   resume();
-  await page.waitForFunction(()=>failures.size===2);
+  await page.waitForFunction(()=>failures.size===3);
   assert.equal(await page.locator('#retryMotion').isVisible(),true);
   mode='pass';
   await page.click('#retryMotion');

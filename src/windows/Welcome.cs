@@ -28,7 +28,13 @@ sealed class Welcome : Window
     readonly Slider tint = new Slider();
     readonly StackPanel setup = new StackPanel();
     readonly StackPanel review = new StackPanel();
-    readonly Image finalPreview = new Image();
+    readonly int[] hues = new int[3];
+    public int[] Hues { get { return (int[])hues.Clone(); } }
+    readonly Image[] reviewed = new Image[3];
+    readonly TextBlock[] amounts = new TextBlock[3];
+    readonly Border[] frames = new Border[3];
+    readonly CheckBox acknowledged = new CheckBox();
+    readonly TextBlock adjust = LabelText("",14,ink,true);
     readonly TextBlock hueValue = LabelText("", 13, accent);
     readonly TextBlock finalName = LabelText("", 27, ink);
     readonly TextBlock finalShade = LabelText("", 14, secondary);
@@ -116,7 +122,7 @@ sealed class Welcome : Window
     internal bool LanguageChanged {get;private set;}
     internal void Restore(Welcome previous){
         nameBox.Text=previous.nameBox.Text;
-        tint.Value=previous.Hue;
+        Array.Copy(previous.Hues,hues,3);
         SelectColor(previous.Palette);
     }
     public Welcome(BitmapSource[] pictures)
@@ -160,7 +166,7 @@ sealed class Welcome : Window
 
     void BuildSetup()
     {
-        Header(setup, Lang.T("选择初始配色"), "01  /  02");
+        Header(setup, Lang.T("分别调整三套配色"), "01  /  02");
         var choices = new UniformGrid { Rows = 1, Columns = 3, Margin = new Thickness(-5, 14, -5, 0) };
         for (int i = 0; i < 3; i++) {
             int index = i;
@@ -203,7 +209,7 @@ sealed class Welcome : Window
         hueValue.Margin = new Thickness(0, 0, 10, 0);
         right.Children.Add(hueValue);
         right.Children.Add(reset);
-        setup.Children.Add(Pair(LabelText(Lang.T("微调色相"), 14, ink, true), right, 14));
+        setup.Children.Add(Pair(adjust, right, 14));
         tint.Minimum = -180;
         tint.Maximum = 180;
         tint.LargeChange = 15;
@@ -231,10 +237,10 @@ sealed class Welcome : Window
         nameBox.LostKeyboardFocus += delegate { field.BorderBrush = line; };
         nameBox.TextChanged += delegate { hint.Text = Lang.T("1–12 个字符"); hint.Foreground = secondary; };
         setup.Children.Add(field);
-        var warning = LabelText(Lang.T("名字和色相确认后固定。领养后可用滚轮切换三套配色。"), 13, secondary);
+        var warning = LabelText(Lang.T("选中一只再调色，最后选中的配色将作为初始配色。"), 13, secondary);
         warning.Margin = new Thickness(0, 15, 0, 13);
         setup.Children.Add(warning);
-        var next = ActionButton("Continue", Lang.T("下一步，看看效果"), true, 11);
+        var next = ActionButton("Continue", Lang.T("核对名字和三套配色"), true, 11);
         next.IsDefault = true;
         next.Click += delegate {
             if (!Profile.ValidName(PetName)) {
@@ -244,43 +250,68 @@ sealed class Welcome : Window
                 return;
             }
             finalName.Text = PetName;
-            finalShade.Text = labels[Palette] + (Hue == 0 ? "" : Lang.T("   ·   色相 ") + Degrees());
-            finalPreview.Source = previews[Palette].Source;
-            setup.Visibility = Visibility.Collapsed;
-            review.Visibility = Visibility.Visible;
-            confirm.Focus();
-            // Ignore the second click of a double-click on Next.
-            confirm.IsEnabled = false;
-            var pause = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(System.Windows.Forms.SystemInformation.DoubleClickTime) };
-            pause.Tick += delegate { pause.Stop(); if (review.IsVisible) confirm.IsEnabled = true; };
-            pause.Start();
+            finalShade.Text = Lang.T("初始配色") + "  ·  " + labels[Palette];
+            for (int i=0;i<3;i++) {
+                reviewed[i].Source=previews[i].Source;
+                frames[i].BorderBrush=i==Palette?accent:Brushes.Transparent;
+                amounts[i].Text=labels[i]+"  "+hues[i].ToString("+0;-0;0")+"°";
+            }
+            acknowledged.IsChecked=false;
+            confirm.IsEnabled=false;
+            setup.Visibility=Visibility.Collapsed;
+            review.Visibility=Visibility.Visible;
+            acknowledged.Focus();
         };
         setup.Children.Add(next);
     }
 
     void BuildReview()
     {
-        Header(review, Lang.T("准备带它回家？"), "02  /  02");
-        finalPreview.Width = 200;
-        finalPreview.Height = 216;
-        RenderOptions.SetBitmapScalingMode(finalPreview, BitmapScalingMode.HighQuality);
-        review.Children.Add(finalPreview);
+        Header(review, Lang.T("确认名字和三套配色"), "02  /  02");
+        var grid=new UniformGrid { Columns=3, Rows=1, Margin=new Thickness(-5,14,-5,14) };
+        for(int i=0;i<3;i++){
+            var item=new StackPanel();
+            reviewed[i]=new Image {Width=120, Height=130, Stretch=Stretch.Uniform};
+            RenderOptions.SetBitmapScalingMode(reviewed[i],BitmapScalingMode.HighQuality);
+            item.Children.Add(reviewed[i]);
+            amounts[i]=LabelText("",12,ink,true);
+            amounts[i].TextAlignment=TextAlignment.Center;
+            item.Children.Add(amounts[i]);
+            frames[i]=new Border {Child=item, Background=ColorBrush(washes[i]), CornerRadius=new CornerRadius(15),
+                Margin=new Thickness(5,0,5,0), Padding=new Thickness(0,4,0,9), BorderThickness=new Thickness(2)};
+            grid.Children.Add(frames[i]);
+        }
+        review.Children.Add(grid);
         finalName.TextAlignment = finalShade.TextAlignment = TextAlignment.Center;
         finalName.MaxHeight = 78;
         finalName.TextTrimming = TextTrimming.CharacterEllipsis;
         review.Children.Add(finalName);
         finalShade.Margin = new Thickness(0, 4, 0, 18);
         review.Children.Add(finalShade);
-        var warning = new Border { Background = ColorBrush("#FFF2DC"), CornerRadius = new CornerRadius(10),
-            Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 0, 0, 18),
-            Child = LabelText(Lang.T("名字和色相确认后不可修改。你仍然可以用滚轮切换三套配色。"), 13, ColorBrush("#815218")) };
+        AutomationProperties.SetAutomationId(acknowledged,"Acknowledge");
+        var checkText=LabelText(Lang.T("我已核对名字和三套配色，确认后不能再修改。"), 13, ink);
+        checkText.MaxWidth=445;
+        acknowledged.Content=checkText;
+        acknowledged.VerticalContentAlignment=VerticalAlignment.Center;
+        acknowledged.Padding=new Thickness(6,0,0,0);
+        var warning = new Border { Background = ColorBrush("#E9EEFF"), CornerRadius = new CornerRadius(10),
+            Padding = new Thickness(14, 13, 14, 13), Margin = new Thickness(0, 0, 0, 18), Child=acknowledged };
         review.Children.Add(warning);
         var back = ActionButton("Back", Lang.T("返回修改"), false, 11);
         back.Click += delegate { Edit(); };
-        confirm = ActionButton("Confirm", Lang.T("确认配色并领养"), true, 11);
+        confirm = ActionButton("Confirm", Lang.T("确认并锁定"), true, 11);
         confirm.Width = 316;
         confirm.Margin = new Thickness(12, 0, 0, 0);
-        confirm.Click += delegate { DialogResult = true; };
+        confirm.IsEnabled=false;
+        confirm.Opacity=.5;
+        acknowledged.Checked+=delegate{confirm.IsEnabled=true;confirm.Opacity=1;};
+        acknowledged.Unchecked+=delegate{confirm.IsEnabled=false;confirm.Opacity=.5;};
+        confirm.Click += delegate {
+            if(review.IsVisible && acknowledged.IsChecked==true && confirm.IsEnabled){
+                confirm.IsEnabled=false;
+                DialogResult=true;
+            }
+        };
         review.Children.Add(Pair(back, confirm, 0));
     }
 
@@ -294,12 +325,14 @@ sealed class Welcome : Window
     void SelectColor(int index)
     {
         Palette = index;
+        tint.Value=hues[index];
+        adjust.Text=labels[index]+"  ·  "+Lang.T("微调色相");
         for (int i = 0; i < options.Length; ++i) {
             bool picked = index == i;
             options[i].BorderBrush = picked ? accent : Brushes.Transparent;
             AutomationProperties.SetItemStatus(options[i], picked ? Lang.T("已选中") : Lang.T("未选中"));
             marks[i].Visibility = picked ? Visibility.Visible : Visibility.Hidden;
-            previews[i].Source = originals[i];
+            previews[i].Source = Coat.Tint(originals[i],hues[i]);
         }
         UpdateTint();
     }
@@ -308,6 +341,7 @@ sealed class Welcome : Window
 
     void UpdateTint()
     {
+        hues[Palette]=Hue;
         hueValue.Text = Degrees();
         previews[Palette].Source = Hue == 0 ? originals[Palette] : Coat.Tint(originals[Palette], Hue);
     }

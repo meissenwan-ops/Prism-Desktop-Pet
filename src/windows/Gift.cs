@@ -60,7 +60,7 @@ partial class Prism {
       if(!setup.LanguageChanged)return 0;
       var next=new Welcome(pics);next.Restore(setup);setup=next;
      }
-     try{chosen=Profile.Create(setup.PetName,setup.Palette,setup.Hue);}
+     try{chosen=Profile.Create(setup.PetName,setup.Palette,setup.Hues);}
      catch(Exception){Report(Lang.T("无法保存领养记录，请确认当前账户可以写入本地应用数据文件夹。已有记录不会被覆盖。"));return 3;}
     }
     var pet=new Prism(chosen);

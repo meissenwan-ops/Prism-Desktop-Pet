@@ -18,7 +18,7 @@ Use the source archive for a particular release, or check out its tag. Start in 
 ### Where to look
 
 - [Web](src/web) contains the adoption template, language and input logic, texture loading and canvas rendering. [Linux](src/linux) and [macOS](src/macos) host the self-contained web build. The preview images live in [previews](src/web/previews). The two [animation sheets](docs/animation) are served directly online and embedded for offline builds.
-- [Windows](src/windows) is a separate WPF implementation. Start with `Gift.cs` and `Prism.cs`. `SpinInput.cs` handles rotation and `EyeTracking.cs` animates the gaze. The build compiles all 50 PNG resources and the icon.
+- [Windows](src/windows) is a separate WPF implementation. Start with `Gift.cs` and `Prism.cs`. `SpinInput.cs` handles rotation and `EyeTracking.cs` animates the gaze. The build compiles all 51 PNG resources and the icon.
 - [Download page](docs/download) is maintained separately. Edit the game in `src/web` and regenerate `docs/index.html` with the site command. [Guides](guides) ship in every archive.
 - The [rights notice](RIGHTS.md) applies to the published code and artwork.
 
@@ -34,7 +34,11 @@ node tests/web/startup.cjs
 node tests/web/startup.cjs wk
 node tests/web/languages.cjs
 node tests/web/languages.cjs wk
+node tests/web/colors.cjs
+node tests/web/colors.cjs wk
 ```
+
+The main poses use 576 × 624 frames. Blue Pom uses 384 × 416 rotation frames. Brief action sequences still use the compact sprite sheets. The color tests cover independent adjustments, explicit confirmation and legacy profiles.
 
 For each public update, increment `VERSION`, the Windows and Mac version metadata, the guides, both READMEs and the download page. Rebuild and test before tagging the release commit with a fresh `vMAJOR.MINOR.PATCH` tag. Attach the four packages and publish their SHA-256 values in the release notes. Keep older tags and downloads intact.
 
@@ -42,7 +46,7 @@ For each public update, increment `VERSION`, the Windows and Mac version metadat
 
 下载对应版本的源码，解压后在根目录运行命令。需要 Python 3.10 或更高版本，打包只用 Python 标准库。上表列出了各平台命令。第一次研究时建议先运行 `python tools/build.py web`，打开 `build/Prism.html` 即可体验。在线版运行 `python tools/build.py site`，再按上表启动本地服务。
 
-- [网页版](src/web)包含领养界面、语言切换、交互和绘制逻辑。[Linux](src/linux) 和 [macOS](src/macos) 窗口复用网页版。六张小图先显示，随后加载[动作与转身图集](docs/animation)。离线版把图集打包进同一个 HTML。
+- [网页版](src/web)包含领养界面、语言切换、交互和绘制逻辑。[Linux](src/linux) 和 [macOS](src/macos) 窗口复用网页版。六张小图先显示，随后加载常用姿态（576 × 624）、毛球转身（384 × 416）及短动作的[图集](docs/animation)。离线版把图集打包进同一个 HTML。
 - [Windows 版](src/windows)使用 .NET Framework 4.8 和 WPF。从 `Gift.cs` 和 `Prism.cs` 开始阅读，旋转看 `SpinInput.cs`，视线追踪看 `EyeTracking.cs`。用 `python tools/windows.py --verify` 可在独立的测试目录中验证领养和互动。
 - macOS 通用包需要 Zig 0.14.1，可放到 PATH 或将 `ZIG` 指向可执行文件。Linux 桌面运行需要 Python 3、PyGObject、GTK 3 和 WebKitGTK 4.1。两个桌面版均为预览版，仍需真机验证。
 - 浏览器测试按上方命令运行，覆盖慢网、加载失败、重试、双语界面、触屏、变身和模拟桌面窗口通信。下载页单独维护在 [docs/download](docs/download)，修改游戏请编辑 [src/web](src/web) 后重新构建。

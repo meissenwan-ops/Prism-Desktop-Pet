@@ -8,7 +8,8 @@ using System.Security.Cryptography;
 sealed class Profile {
  public readonly string Name;
  public readonly int Palette;
- public readonly int Hue;
+ readonly int[] hues;
+ public int HueFor(int index){return hues[index];}
 #if CHECK
  internal static string Folder=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"isolated-user");
 #else
@@ -16,9 +17,10 @@ sealed class Profile {
 #endif
  static string Record {get{return Path.Combine(Folder,"adoption.dat");}}
  static readonly byte[] Scope=Encoding.UTF8.GetBytes("PrismCompanion.Gift.1");
- private Profile(string name,int palette,int hue){
-  if(!ValidName(name)||palette<0||palette>2||hue < -180||hue>180)throw new InvalidDataException();
-  Name=name.Trim();Palette=palette;Hue=hue;
+ private Profile(string name,int palette,int[] values){
+  if(!ValidName(name)||palette<0||palette>2||values==null||values.Length!=3)throw new InvalidDataException();
+  Name=name.Trim();Palette=palette;hues=(int[])values.Clone();
+  foreach(int h in hues)if(h < -180||h>180)throw new InvalidDataException();
  }
  public static bool ValidName(string name){
   if(String.IsNullOrWhiteSpace(name)||name.Length>96)return false;
@@ -40,30 +42,35 @@ sealed class Profile {
   catch(DirectoryNotFoundException){return null;}
   byte[] raw=ProtectedData.Unprotect(data,Scope,DataProtectionScope.CurrentUser);
   using(var input=new BinaryReader(new MemoryStream(raw),new UTF8Encoding(false,true))){
-   if(input.ReadByte()!=1)throw new InvalidDataException();
-   return new Profile(input.ReadString(),input.ReadInt32(),input.ReadInt32());
+   int format=input.ReadByte();
+   if(format!=1&&format!=2)throw new InvalidDataException();
+   string name=input.ReadString();
+   int start=input.ReadInt32(),first=input.ReadInt32();
+   // Existing adoptions used one tint for all three looks. Read them in place.
+   int[] values=format==1?new[]{first,first,first}:new[]{first,input.ReadInt32(),input.ReadInt32()};
+   if(input.BaseStream.Position!=input.BaseStream.Length)throw new InvalidDataException();
+   return new Profile(name,start,values);
   }
  }
- void Store(bool rename){
+ void Store(){
   Directory.CreateDirectory(Folder);
   string tmp=Path.Combine(Folder,Guid.NewGuid().ToString("N")+".tmp");
   try{
    using(var mem=new MemoryStream()){
     using(var w=new BinaryWriter(mem,Encoding.UTF8,true)){
-     w.Write((byte)1);w.Write(Name);w.Write(Palette);w.Write(Hue);
+     w.Write((byte)2);w.Write(Name);w.Write(Palette);foreach(int h in hues)w.Write(h);
     }
     byte[] data=ProtectedData.Protect(mem.ToArray(),Scope,DataProtectionScope.CurrentUser);
     using(var file=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
      file.Write(data,0,data.Length);file.Flush(true);
     }
    }
-   if(rename)File.Replace(tmp,Record,null);
-   else File.Move(tmp,Record);
+   File.Move(tmp,Record);
   }finally{if(File.Exists(tmp))File.Delete(tmp);}
  }
- public static Profile Create(string name,int palette,int hue){
-  var result=new Profile(name,palette,hue);
-  result.Store(false);
+ public static Profile Create(string name,int palette,int[] hues){
+  var result=new Profile(name,palette,hues);
+  result.Store();
   return result;
  }
 }

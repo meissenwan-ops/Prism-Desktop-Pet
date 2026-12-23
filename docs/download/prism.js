@@ -25,12 +25,12 @@ const prismLanguage=(()=>{
 
 const $=s=>document.querySelector(s);
 const buttons=[...document.querySelectorAll('#systems button')];
-const download='https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/download/v1.9.1/Prism-';
+const download='https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/download/v1.10.0/Prism-';
 const systems={
- windows:['Windows 版','Windows.zip','Windows 10 / 11　·　13.6 MB　·　解压后双击 Prism.exe','需要 .NET Framework 4.8。名字和色相确认后固定，滚轮可切换三种配色。'],
- mac:['Mac 预览版','macOS-Universal.zip','macOS 12+　·　Intel 和 Apple 芯片　·　3.4 MB','解压后打开 Prism.app。Mac 版未经 Apple 开发者签名和公证，可能被系统拦截。你也可以直接在线试玩。'],
- linux:['Linux 预览版','Linux.tar.gz','Linux　·　2.4 MB　·　推荐 X11 或 XWayland','解压后在 Prism 文件夹中运行 ./Prism，需要 Python 3、PyGObject、GTK 3 与 WebKitGTK 4.1。部分桌面环境可能限制置顶和移动。'],
- web:['直接玩','Web.zip','手机、平板、电脑都能玩　·　离线包 2.3 MB','在线体验直接在浏览器中打开。离线包解压后打开 Prism.html。领养记录仅存在当前浏览器。']
+ windows:['Windows 版','Windows.zip','Windows 10 / 11　·　26.4 MB　·　解压后双击 Prism.exe','需要 .NET Framework 4.8。分别调好三种配色，核对并勾选后锁定名字和颜色。之后可用滚轮切换。'],
+ mac:['Mac 预览版','macOS-Universal.zip','macOS 12+　·　Intel 和 Apple 芯片　·　5.6 MB','解压后打开 Prism.app。Mac 版未经 Apple 开发者签名和公证，可能被系统拦截。你也可以直接在线试玩。'],
+ linux:['Linux 预览版','Linux.tar.gz','Linux　·　4.7 MB　·　推荐 X11 或 XWayland','解压后在 Prism 文件夹中运行 ./Prism，需要 Python 3、PyGObject、GTK 3 与 WebKitGTK 4.1。部分桌面环境可能限制置顶和移动。'],
+ web:['直接玩','Web.zip','手机、平板、电脑都能玩　·　离线包 4.5 MB','在线体验直接在浏览器中打开。离线包解压后打开 Prism.html。领养记录仅存在当前浏览器。']
 };
 function setLink(s,href,icon,label){
  const a=$(s);a.href=href;
@@ -38,10 +38,10 @@ function setLink(s,href,icon,label){
  a.querySelector('span').textContent=label;
 }
 const englishSystems={
- windows:['Get for Windows','Windows.zip','Windows 10 / 11  ·  13.6 MB  ·  Unzip and open Prism.exe','Requires .NET Framework 4.8. Choose a name and hue once, then scroll over the whale to switch between its three colors.'],
- mac:['Mac preview','macOS-Universal.zip','macOS 12+  ·  Intel and Apple silicon  ·  3.4 MB','Unzip and open Prism.app. This preview has no Apple Developer ID signature or notarization. If macOS blocks it, try the web version.'],
- linux:['Linux preview','Linux.tar.gz','Linux  ·  2.4 MB  ·  X11 or XWayland recommended','Extract the archive and run ./Prism from the Prism folder. Requires Python 3, PyGObject, GTK 3 and WebKitGTK 4.1. Some desktops restrict window movement and pinning.'],
- web:['Play now','Web.zip','Phone, tablet or desktop  ·  2.3 MB offline','For offline play, unzip and open Prism.html in a browser. Your pet’s details live in the current browser. The web version stays on this page and has no scheduled messages.']
+ windows:['Get for Windows','Windows.zip','Windows 10 / 11  ·  26.4 MB  ·  Unzip and open Prism.exe','Requires .NET Framework 4.8. Adjust each color separately. Review and lock the name and all three colors once. Scroll to switch between them.'],
+ mac:['Mac preview','macOS-Universal.zip','macOS 12+  ·  Intel and Apple silicon  ·  5.6 MB','Unzip and open Prism.app. This preview has no Apple Developer ID signature or notarization. If macOS blocks it, try the web version.'],
+ linux:['Linux preview','Linux.tar.gz','Linux  ·  4.7 MB  ·  X11 or XWayland recommended','Extract the archive and run ./Prism from the Prism folder. Requires Python 3, PyGObject, GTK 3 and WebKitGTK 4.1. Some desktops restrict window movement and pinning.'],
+ web:['Play now','Web.zip','Phone, tablet or desktop  ·  4.5 MB offline','For offline play, unzip and open Prism.html in a browser. Your pet’s details live in the current browser. The web version stays on this page and has no scheduled messages.']
 };
 const enText={
  '留言板':'Feedback','版本说明':'Release notes','网页':'Web','点一下，换个模样':'Tap to change form',
@@ -64,7 +64,7 @@ for(const el of document.querySelectorAll('[aria-label]')){
 }
 for(const sel of ['.intro h1','.intro p']){
  const el=$(sel),zh=el.innerHTML;
- const en=sel.endsWith('h1')?'Meet your<br><em>desktop whale</em>':'Triple-tap to meet two dragons and Blue Pom.<br>Only Blue Pom spins 360°. Drag to find the bunny tail!';
+ const en=sel.endsWith('h1')?'Meet your<br><em>desktop whale</em>':'Tune three colors separately, then confirm once.<br>Triple-tap to transform. Drag Blue Pom to spin 360°.';
  ui.push(english=>el.innerHTML=english?en:zh)
 }
 function localizeSite(){
@@ -80,7 +80,7 @@ function choose(os){
  chosenOs=os;
  const en=prismLanguage.en;
  const [name,file,info,help]=(en?englishSystems:systems)[os],online=os==='web';
- const demo='../?lang='+prismLanguage.value+'&v=1.9.1';
+ const demo='../?lang='+prismLanguage.value+'&v=1.10.0';
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));
  setLink('.primary',online?demo:download+file,online?'play':'down',en?name:online?'直接在线玩':'下载 '+name);
  setLink('.secondary',online?download+file:demo,online?'down':'play',en?(online?'Offline ZIP':'Try online'):(online?'下载离线包':'在线试玩'));

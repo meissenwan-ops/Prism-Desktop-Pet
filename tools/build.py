@@ -34,7 +34,7 @@ def web(online=False):
         html = html.replace("__" + name.upper() + "__", inline(src / "web/previews" / (name + ".webp")))
     if online:
         html = html.replace("img-src data:", "img-src 'self' data:")
-    for token, name in [("__SPRITES__", "poses"), ("__TURN__", "turn")]:
+    for token, name in [("__SPRITES__", "poses"), ("__TURN__", "turn2"), ("__DETAIL__", "detail")]:
         path = Path("animation") / (name + ".webp")
         source = path.as_posix() if online else inline(root / "docs" / path)
         html = html.replace(token, source)

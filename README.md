@@ -13,11 +13,11 @@
 
 **Prism** is a little desktop whale that follows your cursor with its eyes. Drag it across the screen to leave a trail of bubbles, or triple-click to meet two sleepy dragons and a tiny ball of fluff in a knitted hat.
 
-**[v1.9.1](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.9.1)**　The three whales appear while the animations load. **Only Blue Pom turns 360°.** Right-drag sideways or press and hold on a touchscreen to find its little bunny tail.
+**[v1.10.0](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.10.0)**　Tune each whale color separately and review all three before you lock them in. **Only Blue Pom turns 360°.** Right-drag sideways or press and hold on a touchscreen to find its little bunny tail.
 
 [Browse the source](src) · [Build and test](BUILDING.md) · [Changelog](CHANGELOG.md) · [Rights](RIGHTS.md)
 
-Choose English or Simplified Chinese during adoption. To switch later, right-click Prism or open **•••** in the browser. Your name, hue and current form stay the same.
+Choose English or Simplified Chinese during adoption. To switch later, right-click Prism or open **•••** in the browser. Your name, colors and current form stay the same.
 
 ## Get started
 
@@ -39,7 +39,15 @@ The Mac and Linux desktop windows still need testing on those systems. Each arch
   <p>White dragon boy　·　White dragon girl　·　Blue Pom</p>
 </div>
 
-**Adopt your whale.** Pick a starting color, adjust the hue and enter a name with 1–12 characters. Check the preview before confirming. The name and hue are permanent for that local record. You can switch among all three whale colors whenever you like. Prism wears the original color when you reopen it.
+**Adopt your whale.** Select Spring Tide, Deep Blue and Blossom Pink in turn. The slider and
+Reset affect only the selected look. The last one you pick becomes the
+starting look each time you open Prism.
+
+Enter a name (1–12 characters) and review the name and all three colors.
+Go back to make changes, or tick the box and choose Confirm and lock.
+You can switch among the saved colors at any time. Each local record
+can be confirmed only once. Existing pets keep their name and colors.
+Records do not sync across devices.
 
 | Try this | What happens |
 | --- | --- |

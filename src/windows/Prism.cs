@@ -158,7 +158,7 @@ partial class Prism : Window {
  void LoadFrames(){
   Read("spring");
   for(int r=0;r<11;r++)for(int i=0;i<count[r];i++){
-   frames[r,i]=Coat.Tint(frames[r,i],profile.Hue);
+   frames[r,i]=Coat.Tint(frames[r,i],profile.HueFor(0));
    var buf=new uint[N];
    new FormatConvertedBitmap(frames[r,i],PixelFormats.Pbgra32,null,0).CopyPixels(buf,768,0);
    Cache(r*8+i,buf);
@@ -167,18 +167,18 @@ partial class Prism : Window {
    BitmapSource f;
    if(r==5){int[] sorrow={0,1,2,3,3,3,2,1};f=Coat.Load("fur.0."+sorrow[i]);}
    else f=Coat.Load("fur."+r+"."+i);
-   f=Coat.Paint(f,profile.Hue,k==2);
+   f=Coat.Paint(f,profile.HueFor(k),k==2);
    var buf=new uint[N];int h=r==4?lift[1][i]:0;
    new FormatConvertedBitmap(f,PixelFormats.Pbgra32,null,0).CopyPixels(new Int32Rect(0,0,192,208-h),buf,768,h*192);
    var bmp=BitmapSource.Create(192,208,96,96,PixelFormats.Pbgra32,null,buf,768);bmp.Freeze();
    coats[k][r*8+i]=bmp;
   }
-  var pink=Coat.Tint(Coat.Load("pink"),profile.Hue);
+  var pink=Coat.Tint(Coat.Load("pink"),profile.HueFor(2));
   var pinkBuf=new uint[N];new FormatConvertedBitmap(pink,PixelFormats.Pbgra32,null,0).CopyPixels(pinkBuf,768,0);
   Cache(176,pinkBuf);
   SelectPalette(profile.Palette);
   springFlow=new SpringFlow(sprites);
-  LoadDragons();LoadPuff();
+  LoadDragons();LoadPuff();LoadDetail();
   var group=new TransformGroup();group.Children.Add(squash);group.Children.Add(motion);
   face.RenderTransformOrigin=new Point(.5,.96);face.RenderTransform=group;
  }

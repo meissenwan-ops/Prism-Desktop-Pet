@@ -11,11 +11,11 @@
 
 <p align="center"><a href="https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/?lang=zh"><b>按设备选择下载</b></a>　·　<a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/latest/download/Prism-Web.zip">网页离线包</a>　·　<a href="https://github.com/meissenwan-ops/Prism-Desktop-Pet/issues/1">给作者留言</a></p>
 
-**[v1.9.1](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.9.1)**　打开试玩页就能看到三只鲸鱼。**只有蓝帽毛球能转 360°**，按住右键或用手指长按，左右拖动找找它的兔尾巴。
+**[v1.10.0](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.10.0)**　三套配色可以分别微调，核对名字和颜色后再一次锁定。**只有蓝帽毛球能转 360°**，按住右键或用手指长按，左右拖动找找它的兔尾巴。
 
 [阅读源码](src) · [构建和测试](BUILDING.md#简体中文) · [更新记录](CHANGELOG.md) · [版权说明](RIGHTS.md)
 
-**中英文切换**　领养时在右上角切换语言。领养后，右键点击桌宠或打开网页的「•••」菜单。切换语言会保留名字、色相和当前形态。[看 13 秒演示](https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/Prism-demo.mp4) · [版本记录](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases)
+**中英文切换**　领养时在右上角切换语言。领养后，右键点击桌宠或打开网页的「•••」菜单。切换语言会保留名字、三套配色和当前形态。[看 13 秒演示](https://meissenwan-ops.github.io/Prism-Desktop-Pet/download/Prism-demo.mp4) · [版本记录](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases)
 
 **Prism 小鲸鱼** 会追着光标看，拖动时留下一串泡泡。每天 09:30 它用西语问早。到了工作日 17:45，它会探头说「快下班了，加油！」
 
@@ -34,7 +34,11 @@ Windows 版已在本机验证。Mac 和 Linux 为预览版，尚未真机验证�
 <details>
 <summary><b>关于领养和换色</b></summary>
 
-第一次打开时选择初始配色、微调色相，再取一个 1 至 12 个字符的名字。名字和色相确认后固定，三种配色随时可以切换。重新打开时会穿上初次见面时的那件。
+依次点选春水流光、深蓝毛绒和浅樱粉。滑杆和重置只影响当前选中的一款。最后选中的配色是每次打开时的初始配色。
+
+取一个 1 至 12 个字符的名字，核对名字和三套配色。可以返回修改。勾选核对框，再点「确认并锁定」。
+
+同一份领养记录只能确认一次。之后可以随时切换三套配色，不能再调色或改名。旧记录保留原来的名字和颜色。
 
 领养记录保存在当前设备或浏览器，不跨平台同步。清除网站数据、更换浏览器或文件位置可能需要重新领养。
 

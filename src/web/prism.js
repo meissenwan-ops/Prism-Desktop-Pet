@@ -26,16 +26,14 @@ const prismLanguage=(()=>{
 const english={
  'Prism · 小鲸鱼':'Prism · Desktop Pet',
  '领养一只小鲸鱼':'Adopt a whale',
- '先选一件外衣，以后三种颜色都能换。':'Pick a starting color. You can switch later.',
+ '点选每件外衣分别调色，最后选中的就是初始配色。':'Adjust each look separately. The last one you pick is your starting look.',
+ '我已核对名字和三套配色，确认后不能再修改。':'I’ve checked the name and all three colors. I understand they’re final.',
  '春水流光':'Spring Tide','深蓝毛绒':'Deep Blue','浅樱粉':'Blossom Pink',
  '小鲸鱼':'Whale','长发小龙男':'White dragon · boy','小龙女':'White dragon · girl','蓝帽毛球':'Blue Pom',
  '微调色相':'Adjust hue','重置':'Reset','它叫什么名字？':'Name your whale','1 至 12 个字符':'1–12 characters',
  '给小鲸鱼起个名字':'Enter a name','确认后，名字与色相会保存在这台设备上，不能再修改。':'Your name and hue are saved on this device and cannot be changed.',
  '返回':'Back','正在准备小鲸鱼…':'Getting ready…','退出':'Quit','Prism 桌宠':'Prism desktop pet','换色':'Color','变身':'Transform','转一圈':'Spin','大小和帮助':'Size, language and help',
  '小号':'Small','中号':'Medium','大号':'Large','切换置顶':'Toggle always on top','怎么玩':'How to play','退出 Prism':'Quit Prism','收起':'Close',
- '确认领养':'Confirm adoption','下一步，看看效果':'Preview',
- '确认领养后，名字和色相就固定了。以后仍可以切换三件外衣。':'Name and hue are permanent. You can still switch among all three colors.',
- '名字和色相确认后固定，仅保存在本机。':'Name and hue are saved locally and cannot be changed later.',
  '取一个 1 至 12 个字符的名字吧。':'Enter a name with 1–12 characters.',
  '请允许本地存储，再确认领养。':'Enable local storage to save your adoption.',
  '无法读取领养信息，请检查本地存储。':'Could not read your adoption. Check local storage.',
@@ -62,7 +60,7 @@ function localizeApp(){
  function update(){
   localized.forEach(fn=>fn());
   for(const id of ['languageSetup','languageMenu'])$(id).textContent=prismLanguage.en?'简体中文':'English';
-  if(ready)step(confirming);
+  if(ready){sample();step(confirming)}
   refreshRetry();
   if(!view.hidden){hide();dress()}
  }
@@ -85,8 +83,8 @@ for (const src of extraPreviews) {
   im.src = src;
   previews.push(im);
 }
-const imgs = [null, null];
-const loading = [false, false];
+const imgs = [null, null, null];
+const loading = [false, false, false];
 const failures = new Set();
 
 function refreshRetry() {
@@ -106,6 +104,7 @@ function loadMotion(k) {
     loading[k] = false;
     if (ok) {
       imgs[k] = im;
+      if(k===2)upgradePreviews(im);
       failures.delete(k);
     } else {
       failures.add(k);
@@ -113,7 +112,8 @@ function loadMotion(k) {
     refreshRetry();
     if (k === 0) loadMotion(1);
   }
-  im.onload = () => finish(im.naturalWidth === 1536 && im.naturalHeight === (k ? 2496 : 4160));
+  const [width,height]=[[1536,4160],[3072,4992],[2304,1872]][k];
+  im.onload = () => finish(im.naturalWidth===width && im.naturalHeight===height);
   im.onerror = () => finish(false);
   const retry = failures.has(k) && !textures[k].startsWith('data:');
   im.src = textures[k] + (retry ? '?retry=' + Date.now() : '');
@@ -131,21 +131,63 @@ let prior=0,trail=[],hovering=false,dropping=false,speed=0,bounces=0,fallY=0,edg
 let bounds={x:0,y:0,w:innerWidth,h:innerHeight},stored=false,lit=0;
 const profileKey='prism.adoption.1';
 function warn(text){$('warning').hidden=!text;$('warning').textContent=text}
+const hues = [0, 0, 0];
+const readings = choices.map(button=>button.appendChild(document.createElement('output')));
+function upgradePreviews(atlas){
+  choices.forEach((btn,k)=>{
+    const image=btn.querySelector('img');
+    const canvas=document.createElement('canvas');
+    canvas.width=576;canvas.height=624;
+    canvas.style.filter=image.style.filter;
+    canvas.getContext('2d').drawImage(atlas,k*576,0,576,624,0,0,576,624);
+    canvas.setAttribute('aria-hidden','true');
+    btn.prepend(canvas);
+    image.hidden=true;
+  });
+}
 function sample(){
   choices.forEach((btn,k)=>{
-    btn.setAttribute('aria-pressed',String(k===palette));
-    const cv=btn.firstChild;cv.style.filter='hue-rotate('+$('hue').value+'deg)';
+    btn.setAttribute('aria-pressed', String(k===palette));
+    btn.firstElementChild.style.filter='hue-rotate('+hues[k]+'deg)';
+    readings[k].textContent=(hues[k]>0?'+':'')+hues[k]+'°';
+    readings[k].hidden=!confirming;
   });
-  $('value').textContent=$('hue').value+'°';
+  $('hue').value=hues[palette];
+  $('value').textContent=readings[palette].textContent;
+  $('tintLabel').textContent=tr(colors[palette])+' · '+tr('微调色相');
 }
-choices.forEach((btn,k)=>btn.onclick=()=>{palette=k;sample()});
-$('hue').oninput=sample;$('reset').onclick=()=>{$('hue').value=0;sample()};
+choices.forEach((btn,k)=>btn.onclick=()=>{if(!confirming){palette=k;sample()}});
+$('hue').oninput=()=>{if(!confirming){hues[palette]=Number($('hue').value);sample()}};
+$('reset').onclick=()=>{if(!confirming){hues[palette]=0;sample()}};
+$('ack').onchange=()=>{$('accept').disabled=confirming&&!$('ack').checked};
 function step(review){
-  confirming=review; for(const node of [...choices,$('name'),$('reset'),$('hue')])node.disabled=review;
-  $('back').hidden=!review;
-  $('accept').textContent=review?tr('确认领养'):tr('下一步，看看效果');
-  $('notice').textContent=review?tr('确认领养后，名字和色相就固定了。以后仍可以切换三件外衣。'):tr('名字和色相确认后固定，仅保存在本机。');
+  confirming=review;
+  $('setup').classList.toggle('reviewing',review);
+  for(const node of [...choices,$('name'),$('reset'),$('hue')])node.disabled=review;
+  $('editing').hidden=review;
+  $('back').hidden=$('review').hidden=!review;
+  $('ack').checked=false;
+  $('accept').disabled=review;
+  $('chosenName').textContent=$('name').value.trim();
+  $('startingLook').textContent=(prismLanguage.en?'Starting look':'初始配色')+' · '+tr(colors[palette]);
+  document.querySelector('#setup h1').textContent=review?
+    (prismLanguage.en?'Review your colors':'核对名字和三套配色'):tr('领养一只小鲸鱼');
+  $('accept').textContent=review?(prismLanguage.en?'Confirm and lock':'确认并锁定'):
+    (prismLanguage.en?'Review name and colors':'核对名字和三套配色');
+  $('notice').textContent=review?
+    (prismLanguage.en?'You can still switch among your three saved looks.':'领养后仍能随时切换三套已保存的配色。'):
+    (prismLanguage.en?'You can go back and edit before you confirm.':'确认前可以返回修改，重置只影响当前选中的配色。');
+  sample();
   warn('');
+}
+function readAdoption(){
+  const profile=JSON.parse(localStorage.getItem(profileKey)||'null');
+  if(!profile)return null;
+  // Preserve the existing key and the original one-time lock.
+  const values=profile.hues ?? [profile.hue,profile.hue,profile.hue];
+  if(!Array.isArray(values)||values.length!==3||!values.every(h=>Number.isInteger(h)&&Math.abs(h)<=180)||
+     ![0,1,2].includes(profile.palette)||typeof profile.name!=='string')throw Error('Invalid adoption');
+  return {...profile,hues:values};
 }
 $('back').onclick=()=>step(false);
 $('cancel').onclick=$('quit').onclick=()=>tell('quit');
@@ -154,11 +196,13 @@ $('accept').onclick=()=>{
   const len=Intl.Segmenter?[...new Intl.Segmenter().segment(name)].length:[...name].length;
   if(!name||len>12||/[\p{Cc}\u2028\u2029\u202a-\u202e\u2066-\u2069]/u.test(name)||!/[^\p{Cf}\p{Z}\p{M}⠀]/u.test(name))return warn(tr('取一个 1 至 12 个字符的名字吧。'));
   if(!confirming)return step(true);
-  const candidate={name,palette,hue:Number($('hue').value)};
+  if(!$('ack').checked||$('accept').disabled)return;
+  const candidate={name,palette,hues:hues.slice(),version:2};
+  $('accept').disabled=true;
   try{
     if(!localStorage.getItem(profileKey))localStorage.setItem(profileKey,JSON.stringify(candidate));
-    selected=JSON.parse(localStorage.getItem(profileKey));if(!selected)throw Error();
-  }catch{return warn(tr('请允许本地存储，再确认领养。'))}
+    selected=readAdoption();if(!selected)throw Error();
+  }catch{$('accept').disabled=false;return warn(tr('请允许本地存储，再确认领养。'))}
   launch(true)
 };
 function launch(first){
@@ -178,8 +222,9 @@ document.addEventListener('DOMContentLoaded', () => {
   step(false);
   $('accept').disabled = false;
   loadMotion(0);
+  loadMotion(2);
   try {
-    selected = JSON.parse(localStorage.getItem(profileKey) || 'null');
+    selected = readAdoption();
   } catch {
     return warn(tr('无法读取领养信息，请检查本地存储。'));
   }
@@ -208,7 +253,7 @@ function dress(){
   $('subtitle').textContent=tr(form?shapes[form]:colors[palette]);
   $('dye').hidden=!!form;$('spin').hidden=form!==3;
   $('hint').textContent=form===3?spinPrompt():tr('点一下打招呼，点两下跳起，连点三下变身');
-  pet.style.filter=form?'none':'hue-rotate('+selected.hue+'deg)';
+  pet.style.filter=form?'none':'hue-rotate('+selected.hues[palette]+'deg)';
   pet.setAttribute('aria-label',selected.name+' · '+$('subtitle').textContent);
 }
 function change(){

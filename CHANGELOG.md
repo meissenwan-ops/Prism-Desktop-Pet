@@ -1,5 +1,12 @@
 # Release history · 更新记录
 
+## [v1.10.0](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.10.0)
+
+- Adjust each whale color independently. Review all three alongside the name and starting look, tick the box and confirm once. Older adoptions keep their original colors.
+- Higher-resolution portraits on the download page, sharper everyday poses in the apps and a more detailed 360° spin for Blue Pom.
+- 首次领养时分别调节三套配色。核对名字、三套颜色和初始配色，勾选后一次锁定。已有领养记录保持原样。
+- 官网使用高清原图。各端提高了常用姿态和蓝帽毛球 360° 转身的分辨率。
+
 ## [v1.9.1](https://github.com/meissenwan-ops/Prism-Desktop-Pet/releases/tag/v1.9.1)
 
 - The online adoption screen displays the three whales before downloading animations. All six looks stay visible if the network stalls. Retry failed animation requests without losing the adoption.

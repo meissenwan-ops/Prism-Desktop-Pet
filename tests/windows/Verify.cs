@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Security.Cryptography;
+using System.Text;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using System.Windows.Media;
@@ -30,17 +32,28 @@ class Verify {
   }));
  }
  public static int Run(Application app){
+  Profile.Folder=Path.Combine(Root,"legacy-"+Guid.NewGuid().ToString("N"));
+  Directory.CreateDirectory(Profile.Folder);
+  using(var mem=new MemoryStream()){
+   using(var w=new BinaryWriter(mem,Encoding.UTF8,true)){
+    w.Write((byte)1);w.Write("Old");w.Write(2);w.Write(-46);
+   }
+   var data=ProtectedData.Protect(mem.ToArray(),Encoding.UTF8.GetBytes("PrismCompanion.Gift.1"),DataProtectionScope.CurrentUser);
+   File.WriteAllBytes(Path.Combine(Profile.Folder,"adoption.dat"),data);
+  }
+  var older=Profile.Read();
+  Prism.Check(older.Name=="Old"&&older.Palette==2&&older.HueFor(0)==-46&&older.HueFor(1)==-46&&older.HueFor(2)==-46);
   Prism.Check(Coat.Samples().Length==3);
   Prism.Check(!Profile.ValidName("  ")&&!Profile.ValidName("1234567890123")&&Profile.ValidName("小海棠"));
   for(int k=0;k<3;k++){
    Profile.Folder=Path.Combine(Root,"case-"+Guid.NewGuid().ToString("N"));
    Prism.Check(Profile.Read()==null);
-   var p=Profile.Create("小海棠",k,42-k*28);
+   var p=Profile.Create("小海棠",k,new[]{42,14,-14});
    bool refused=false;
-   try{Profile.Create("二次",0,59);}catch(IOException){refused=true;}
+   try{Profile.Create("二次",0,new[]{59,59,59});}catch(IOException){refused=true;}
    Prism.Check(refused);
    p=Profile.Read();
-   Prism.Check(p.Palette==k&&p.Hue==(42-k*28)&&p.Name=="小海棠");
+   Prism.Check(p.Palette==k&&p.HueFor(k)==(42-k*28)&&p.HueFor(0)==42&&p.HueFor(2)==-14&&p.Name=="小海棠");
    var pet=new Prism(p);pet.Opacity=.01;pet.Topmost=false;pet.Show();pet.RunChecks(k);pet.Close();
    var before=File.ReadAllBytes(Path.Combine(Profile.Folder,"adoption.dat"));before[0]^=8;
    File.WriteAllBytes(Path.Combine(Profile.Folder,"adoption.dat"),before);
@@ -182,6 +195,7 @@ partial class Prism {
   uint[] idle=null;
   for(int pose=0;pose<=4;pose++){
    var frame=pose==4?turns[0]:sprites[puffBase+pose];
+   if(pose==4)frame=new TransformedBitmap(frame,new ScaleTransform(.5,.5));
    var px=new uint[N];frame.CopyPixels(px,768,0);
    if(pose==0)idle=px;
    // Outside the right cheek, above the dangling foot. Without a tail
@@ -225,10 +239,16 @@ partial class Prism {
   Check(SpinFrame(t+4160)==24&&SpinFrame(t+4420)==-1);
   Check(!spinDown&&!spinVisible&&!drag&&!held&&x==Left&&y==Top);
   ShowPose(puffBase,new Point(850,50),t+4500,17);
-  Check(displayed==puffBase&&face.Source==eyeSurface);
+  Check(displayed==puffBase&&face.Source==detailSurface);
   Touch(t);
  }
  public void RunChecks(int k){
+  foreach(int id in new[]{0,88,176,dragonBase,dragonBase+4,puffBase}){
+   Check(TryDetail(id,new Point(1750,35),clock.ElapsedMilliseconds,50,SpringPixels(id,300)));
+   Check(((BitmapSource)face.Source).PixelWidth==576);
+  }
+  Check(turns[0].PixelWidth==384);
+  Check(profile.HueFor(k)==42-k*28);
   EdgeTests();if(k==0){TestHello();CheckTrail();}
   Check(Title=="Prism · 小海棠");
   if(k==2){

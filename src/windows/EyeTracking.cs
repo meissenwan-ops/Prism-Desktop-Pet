@@ -96,6 +96,15 @@ partial class Prism {
    }
   }
  }
+ void Aim(EyePair eyes,Point mouse,double dt){
+  double mx=(eyes.lx+eyes.rx)*.5,my=(eyes.ly+eyes.ry)*.5;
+  double ax=mouse.X*192/Width-(96+(mx-96)*squash.ScaleX+dx);
+  double ay=mouse.Y*208/Height-(199.68+(my-199.68)*squash.ScaleY+dy);
+  // Both eyes share the visual target. Distance softens travel near the nose.
+  double inv=1/Math.Sqrt(ax*ax+ay*ay+54*54);
+  double smooth=1-Math.Exp(-dt/69.0);
+  lookX+=(ax*inv-lookX)*smooth;lookY+=(ay*inv-lookY)*smooth;
+ }
  void LookAt(int id,Point mouse,long t,double dt,uint[] coat=null){
   EyePair eyes=Sockets(id);
   if(coat!=null&&eyeSurface==null)eyeSurface=new WriteableBitmap(192,208,96,96,PixelFormats.Pbgra32,null);
@@ -109,13 +118,7 @@ partial class Prism {
    if(dragon&&GazeAwake(t)==0)lookX=lookY=0;
    displayed=id;return;
   }
-  double mx=(eyes.lx+eyes.rx)*.5,my=(eyes.ly+eyes.ry)*.5;
-  double ax=mouse.X*192/Width-(96+(mx-96)*squash.ScaleX+dx);
-  double ay=mouse.Y*208/Height-(199.68+(my-199.68)*squash.ScaleY+dy);
-  // Both eyes share the visual target. Distance softens travel near the nose.
-  double inv=1/Math.Sqrt(ax*ax+ay*ay+54*54);
-  double smooth=1-Math.Exp(-dt/69.0);
-  lookX+=(ax*inv-lookX)*smooth;lookY+=(ay*inv-lookY)*smooth;
+  Aim(eyes,mouse,dt);
   double awake=GazeAwake(t),vx=lookX*awake,vy=lookY*awake;
   if(coat==null&&id==displayed&&sourcePose==id&&face.Source==eyeSurface&&Math.Abs(renderX-vx)<.006&&Math.Abs(renderY-vy)<.006)return;
   if(eyeSurface==null)eyeSurface=new WriteableBitmap(192,208,96,96,PixelFormats.Pbgra32,null);

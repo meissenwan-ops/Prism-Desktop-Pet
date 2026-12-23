@@ -33,6 +33,13 @@ static class Lang {
    case "浅樱粉": return "Blossom Pink";
    case "1–12 个字符": return "1–12 characters";
    case "Prism  ·  小鲸鱼领养": return "Prism · Adopt a whale";
+   case "分别调整三套配色": return "Customize your colors";
+   case "选中一只再调色，最后选中的配色将作为初始配色。": return "Adjust each look separately. The last one you select is your starting look.";
+   case "确认名字和三套配色": return "Review all three colors";
+   case "初始配色": return "Starting look";
+   case "我已核对名字和三套配色，确认后不能再修改。": return "I’ve checked the name and all three colors. I understand they’re final.";
+   case "核对名字和三套配色": return "Review name and colors";
+   case "确认并锁定": return "Confirm and lock";
    case "选择初始配色": return "Choose a starting color";
    case "微调色相": return "Adjust hue";
    case "重置": return "Reset";
